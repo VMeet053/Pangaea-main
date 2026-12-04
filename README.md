@@ -14,3 +14,12 @@ connection string as the value and keep it out of source control.
 - `503 {"mongodb":"not_configured"}` means `MONGODB_URI` is missing.
 - `503 {"mongodb":"unavailable"}` means the connection or ping failed. Check
   the Vercel function logs and the Atlas network access list.
+
+## Cloudinary image uploads
+
+The admin editor uploads new images to Cloudinary. Copy `.env.example` to
+`.env` for local development and set `VITE_CLOUDINARY_CLOUD_NAME` and
+`VITE_CLOUDINARY_UPLOAD_PRESET`. Add the same variables to the Vercel project
+environment and redeploy. Configure the unsigned preset to accept only image
+formats and limit uploads to 10 MB. Do not expose a Cloudinary API secret in
+the frontend. Existing images in `public/assets` remain local until migrated.

@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
-import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import { ArrowUpRight, Check, ChevronDown, CircleHelp, FileImage, Globe2, LayoutDashboard, LogOut, Plus, Save, Search, ShieldCheck, Trash2, Upload } from "lucide-react";
-import { auth, db, storage } from "../firebase";
+import { auth, db } from "../firebase";
 import { CMS_DEFAULTS, CMS_PAGES } from "./registry";
 import { mergeContent } from "./SiteContent";
+import { uploadImageToCloudinary } from "../utils/cloudinary";
 import "./admin.css";
 
 const copyDefaults = (pageId) => structuredClone(CMS_DEFAULTS[pageId] || {});
@@ -84,15 +84,12 @@ function ContentField({ name, value, path, onChange, onRemove, depth = 0, uid, n
       {imageField && (
         <div className="cms-image-tools">
           {value && <img src={value} alt="Current content" onError={(event) => { event.currentTarget.style.display = "none"; }} />}
-          <span>Paste an image URL or upload a file. Existing public asset paths work too.</span>
+          <span>Paste an image URL or upload an image to Cloudinary. Existing public asset paths work too.</span>
           {!demoMode && <label className="cms-upload-button"><Upload size={15} /> Upload image<input type="file" accept="image/*" onChange={async (event) => {
             const file = event.target.files?.[0];
             if (!file) return;
             try {
-              const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
-              const imageRef = ref(storage, `site-content/${uid}/${Date.now()}-${safeName}`);
-              const uploaded = await uploadBytes(imageRef, file, { contentType: file.type });
-              update(await getDownloadURL(uploaded.ref));
+              update(await uploadImageToCloudinary(file));
             } catch (error) {
               window.alert(`Image upload failed: ${error.message}`);
             } finally {
@@ -267,7 +264,7 @@ export default function AdminPanel() {
             <li>In Firebase Authentication, enable Email/Password and add your admin user.</li>
             <li>Copy this user ID: <code>{user.uid}</code></li>
             <li>In Firestore, create <code>siteAdmins/{user.uid}</code> with <code>{'{ role: "admin" }'}</code>.</li>
-            <li>Merge <code>firestore.cms.rules</code> into your current rules and publish the <code>site-content</code> Storage rule.</li>
+            <li>Merge <code>firestore.cms.rules</code> into your current Firestore rules.</li>
           </ol>
         </div>
         {authError && <p className="admin-error">{authError}</p>}
@@ -319,7 +316,7 @@ export default function AdminPanel() {
               </div>
             </div>
           )}
-          <p className="admin-editor-footnote">{demoMode ? "Local demo mode: content starts from local defaults. Edits stay in this session and are not published." : "Image uploads use the Firebase Storage bucket configured for this website. Changes go live after you publish."}</p>
+          <p className="admin-editor-footnote">{demoMode ? "Local demo mode: content starts from local defaults. Edits stay in this session and are not published." : "Image uploads use the configured Cloudinary upload preset. Changes go live after you publish."}</p>
         </div>
       </main>
     </div>
