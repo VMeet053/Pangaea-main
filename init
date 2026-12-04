@@ -1,0 +1,20 @@
+'use strict';
+
+import { mkdirSync } from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const ENV = process.env.NODE_ENV || 'development';
+const state = { root: ROOT, env: ENV, ready: false };
+
+export function init(options = {}) {
+  if (state.ready) return state;
+  state.env = options.env || process.env.NODE_ENV || state.env;
+  state.root = options.root || process.cwd();
+  mkdirSync(path.join(state.root, '.tmp'), { recursive: true });
+  state.ready = true;
+  return state;
+}
+
+init();
+export { state, ROOT, ENV };

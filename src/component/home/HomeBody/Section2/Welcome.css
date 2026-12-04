@@ -1,0 +1,292 @@
+/* ===== Layout Wrapper (SHORT BACKGROUND) ===== */
+.layout-wrapper {
+  margin-top: 30px;
+  margin-bottom: 90px;
+  width: 100%;
+  height: 900px;
+  background-image: url('https://i.pinimg.com/736x/b3/15/52/b315527f272a1a00df44206a286308b7.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: top center;
+  background-attachment: fixed;
+}
+
+/* ===== Welcome Background ===== */
+.welcome-section {
+  height: 100vh;
+  /* background-image: url("/public/assets/Img/event-image.jpg"); */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== Scroll Area ===== */
+.scroll-area {
+  width: 100%;
+  /* min-height: 140vh; */
+  max-width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.welcome-h1 {
+  text-align: center;
+  font-size: 3.5rem;
+  font-weight: 400;
+  margin-top: 20px;
+  margin-bottom: 40px;
+  /* font-family: 'Inter', sans-serif; */
+  /* background: linear-gradient(135deg, #002d5b 0%, #0056b3 100%); */
+  /* -webkit-background-clip: text; */
+  /* background-clip: text; */
+  /* -webkit-text-fill-color: transparent; */
+  /* text-transform: uppercase; */
+  letter-spacing: -1.5px;
+  position: relative;
+  display: block;
+  /* width: 100%; */
+  color: #1d3e74;
+}
+
+.welcome-h1::after {
+  content: "";
+  display: block;
+  width: 0px;
+  height: 5px;
+  background: linear-gradient(to right, #002d5b, #60a5fa);
+  margin: 15px auto 0;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.welcome-h1-span {
+  color: #0c2444;
+  font-weight: 900;
+}
+
+.welcome-h1:hover::after {
+  width: 120px;
+}
+
+/* ===== Glass Box ===== */
+.glass-box {
+  background: rgba(230, 234, 255, 0.772);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  padding: 45px 50px;
+  height: auto;
+  width: 100%;
+  max-width: 800px;
+  align-items: center;
+  justify-content: center;
+  margin: auto 0;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+  transition: all 0.8s ease-out;
+}
+
+.outer-glass {
+  width: 90%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.glass-box.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ===== Welcome Card ===== */
+.welcome-card {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 40px 60px;
+  width: 80%;
+  margin: auto 0;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+}
+
+/* ===== Text ===== */
+
+
+.sub-text {
+  font-size: 20px;
+  color: rgb(9, 9, 9);
+  opacity: 1;
+  font-weight: 300;
+  text-align: justify;
+}
+
+/* ===== Main Heading (H1) ===== */
+/* .welcome-h1 {
+  text-align: center;
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-family: 'Inter', sans-serif;
+
+  color: #fff; 
+
+  text-transform: uppercase;
+  letter-spacing: -1.5px;
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.welcome-h1::after {
+  content: "";
+  display: block;
+  width: 0px;
+  height: 5px;
+  background: linear-gradient(to right, #002d5b, #60a5fa);
+  margin: 15px auto 0;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.welcome-h1:hover::after {
+  width: 120px;
+} */
+
+/* ===== Welcome Card Text ===== */
+.welcome-card p {
+  color: #000;
+  text-align: left;
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.welcome-card h3 {
+  /* background: linear-gradient(135deg, #302626 0%, #0056b3 100%); */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  font-size: 25px;
+  line-height: 1.6;
+  margin-bottom: 50px;
+}
+
+/* ===== Icons ===== */
+.calendar-welcome-icon {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+/* ===== Animation ===== */
+.animate-welcome-card {
+  animation: fadeUp 1.2s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1064px) {
+  .welcome-card {
+    padding: 30px 20px;
+    width: 90%;
+  }
+
+  .sub-text {
+    font-size: 16px;
+    text-align: center;
+    /* width: 70%; */
+    margin: 0 auto;
+  }
+
+  .welcome-h1 {
+    font-size: 28px;
+  }
+
+  .welcome-card p {
+    font-size: 16px;
+  }
+
+  .calendar-welcome-icon {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 560px) {
+  .welcome-card {
+    width: 90%;
+  }
+
+  .sub-text {
+    font-size: 16px;
+    text-align: center;
+    word-spacing: 0px;
+    /* width: 100%; */
+  }
+
+  .welcome-card p {
+    font-size: 12px;
+  }
+
+  .welcome-h1 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 450px) {
+  .welcome-card {
+    width: 90%;
+  }
+
+  .welcome-card p {
+    font-size: 10px;
+  }
+
+  .welcome-h1 {
+    font-size: 24px;
+  }
+}
+
+/* ===== DARK MODE OVERRIDES ===== */
+.dark .layout-wrapper {
+  /* background-image is now preserved from light mode */
+  background-color: rgba(0, 0, 0, 0.8) !important;
+  /* Added overlay to make image darker */
+}
+
+.dark .glass-box {
+  background: #000000 !important;
+  /* Solid black as requested */
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+.dark .welcome-h1,
+.dark .sub-text {
+  color: #ffffff !important;
+
+}
+
+.dark .welcome-h1-span {
+  color: #1c4479 !important;
+}

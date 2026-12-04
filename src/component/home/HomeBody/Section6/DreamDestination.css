@@ -1,0 +1,78 @@
+.dream-roadmap {
+  padding-block: clamp(32px, 5vw, 64px);
+  scroll-margin-top: 110px;
+}
+
+.dream-roadmap-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+
+.dream-roadmap-heading h2 {
+  max-width: 520px;
+  margin: 0;
+  color: var(--agency-ink, #102952);
+  font-size: clamp(27px, 3.4vw, 46px);
+  font-weight: 680;
+  line-height: 1.14;
+  letter-spacing: -.035em;
+}
+
+.dream-roadmap-heading button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 7px;
+  background: #102952;
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.dream-numbered-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 3vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dream-numbered-steps li {
+  min-width: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid #8da3c080;
+}
+
+.dream-numbered-steps li > span {
+  display: block;
+  color: #667f9d;
+  font-size: clamp(42px, 6vw, 84px);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -.07em;
+}
+
+.dream-numbered-steps li:nth-child(2) > span { color: #275c9b; }
+.dark .dream-numbered-steps li:nth-child(2) > span { color: #a1c7f6; }
+.dream-numbered-steps h3 { margin: 13px 0 5px; color: var(--agency-ink); font-size: 17px; font-weight: 680; }
+.dream-numbered-steps p { margin: 0; color: var(--agency-muted); font-size: 14px; line-height: 1.6; }
+
+@media (max-width: 850px) {
+  .dream-numbered-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .dream-roadmap-heading { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dream-numbered-steps-entered li { animation: dream-step-enter 530ms ease-out var(--step-delay) backwards; }
+  @keyframes dream-step-enter { from { opacity: .45; transform: translateY(14px); } }
+}

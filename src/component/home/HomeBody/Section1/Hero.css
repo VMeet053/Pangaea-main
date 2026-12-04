@@ -1,0 +1,241 @@
+/* ===== HERO BASE ===== */
+.hero {
+  width: 100%;
+  padding: 180px 0 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-main {
+  /* margin: auto; */
+  /* max-width: 1400px; */
+  height: 100%;
+  background: url("/assets/Img/World-map-texture-copy-2.png") no-repeat center center/cover;
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-height: 520px;
+  gap: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== LEFT TEXT ===== */
+.left-hero h1 {
+  color: #1d3e74;
+  font-size: 48px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.left-hero span {
+  font-weight: 900;
+}
+
+.left-hero p {
+  margin-top: 15px;
+  color: #1d3e74;
+  font-size: 20px;
+  font-weight: 300;
+}
+
+/* ===== RIGHT IMAGE (SHARP) ===== */
+.right-hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.right-hero::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle,
+      rgba(29, 62, 116, 0.22),
+      transparent 70%);
+  filter: blur(60px);
+  /* 🔥 only background */
+  z-index: -1;
+}
+
+.right-hero img {
+  width: 100%;
+  max-width: 560px;
+  object-fit: contain;
+  filter: none;
+  /* ❌ no blur */
+  image-rendering: auto;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  animation: floatHero 6s ease-in-out infinite;
+}
+
+/* ===== SWIPER ===== */
+.hero-swiper {
+  width: 100%;
+}
+
+.hero-swiper .swiper-pagination {
+  position: relative;
+  margin-top: 60px;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: #1d3e74;
+  opacity: 0.4;
+  margin: 0 6px !important;
+  transition: all 0.3s ease;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  opacity: 1;
+  transform: scale(1.3);
+}
+
+/* ================================================= */
+/* SLIDE ANIMATION */
+/* ================================================= */
+
+.hero-container .left-hero,
+.hero-container .right-hero {
+  opacity: 0;
+  transition: all 0.9s ease;
+}
+
+.hero-container .left-hero {
+  transform: translateX(-60px);
+}
+
+.hero-container .right-hero {
+  transform: translateX(60px);
+}
+
+.swiper-slide-active .left-hero {
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: 0.2s;
+}
+
+.swiper-slide-active .right-hero {
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: 0.4s;
+}
+
+.swiper-slide-active .right-hero img {
+  animation:
+    slidePop 0.9s ease forwards,
+    floatHero 6s ease-in-out infinite;
+}
+
+/* ===== KEYFRAMES ===== */
+
+@keyframes floatHero {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-16px) scale(1.03);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slidePop {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 992px) {
+  .hero {
+    padding: 140px 0 30px;
+  }
+
+  .left-hero h1 {
+    font-size: 40px;
+  }
+
+  .right-hero img {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 120px 40px 30px;
+  }
+
+  .hero-container {
+    flex-direction: column-reverse;
+    text-align: center;
+    min-height: auto;
+  }
+
+  .left-hero h1 {
+    font-size: 32px;
+  }
+
+  .left-hero p {
+    font-size: 18px;
+  }
+
+  .right-hero img {
+    max-width: 340px;
+  }
+
+  .hero-swiper .swiper-pagination {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .left-hero h1 {
+    font-size: 28px;
+  }
+
+  .left-hero p {
+    font-size: 16px;
+  }
+
+  .right-hero img {
+    max-width: 280px;
+  }
+}
+/* ===== DARK MODE OVERRIDES ===== */
+.dark .left-hero h1,
+.dark .left-hero p,
+.dark .left-hero span {
+  color: #ffffff !important;
+  font-weight: 400 !important; /* Never bold */
+}
+
+.dark .hero-swiper .swiper-pagination-bullet {
+  background: #ffffff !important;
+  opacity: 0.6;
+}
+
+.dark .hero-swiper .swiper-pagination-bullet-active {
+  opacity: 1;
+}

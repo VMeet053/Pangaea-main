@@ -1,0 +1,358 @@
+/*========================= AU Hero-section =========================*/
+
+.Eu-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  container: 1200px;
+}
+
+.Eu-section {
+  background: url("/assets/Img/Europe/Europe_hero.png");
+  background-size: cover;
+  background-position: center;
+  padding-top: 40px;
+  padding-right: 40px;
+  /* border-radius: 20px; */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.Eu-section h2 {
+  color: #1e3a8a;
+  margin-bottom: 20px;
+}
+
+.Eu-section p {
+  color: #555555;
+  line-height: 1.6;
+}
+
+.Eu-section ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  color: #555555;
+}
+
+.Eu-section ul li {
+  margin-bottom: 10px;
+}
+
+.Eu-section {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.Eu-country-hero {
+  background: linear-gradient(135deg,
+      var(--primary-color),
+      var(--secondary-color));
+  color: rgb(202, 118, 118);
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.Eu-container h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: #fff;
+  border-left: 5px solid #d27130;
+  border-right: 5px solid #d27130;
+  border-radius: 10px;
+  padding-left: 20px;
+  padding-right: 20px;
+  /* animation: slideInDown 0.6s ease-in-out; */
+}
+
+.Eu-container span {
+  font-size: 3.5rem;
+  margin-right: 20px;
+  display: inline-block;
+  animation: bounce 2s infinite;
+}
+
+.Eu-container {
+  display: flex;
+  /* align-items: center; */
+  padding-top: 50px;
+  justify-content: left;
+  /* flex-direction: column; */
+  text-align: left;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.Eu-container p {
+  font-size: 1.2rem;
+  opacity: 0.95;
+  animation: slideInUp 0.6s ease-in-out;
+}
+
+@media (max-width: 768px) {
+  .Eu-sections {
+    gap: 40px;
+  }
+
+  .Eu-section {
+    padding: 30px;
+  }
+}
+
+.Eu-section h2 {
+  font-size: 1.5rem;
+}
+
+.Eu-section p,
+.Eu-section ul li {
+  font-size: 1rem;
+}
+
+/*========================= Eu Overview Section =========================*/
+
+.Eu-overview {
+  padding: 70px 24px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.Eu-overview-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.Eu-left-overview {
+  width: 46%;
+  display: flex;
+}
+
+.Eu-left-overview img {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 14px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.Eu-right-overview {
+  width: 50%;
+  padding: 8px 12px;
+}
+
+.Eu-right-overview-h1 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--brand-blue);
+  position: relative;
+  line-height: 1.2;
+}
+
+.Eu-right-overview-h1-span {
+  color: var(--accent-blue);
+  font-weight: 900;
+}
+
+.Eu-right-overview p {
+  font-size: clamp(1rem, 4vw, 1.15rem);
+  line-height: 1.8;
+  color: var(--text-main);
+  text-align: justify;
+}
+
+.dark .Eu-right-overview-h1 {
+  color: #fafafa !important;
+}
+
+.dark .Eu-right-overview-h1-span {
+  color: var(--accent-blue) !important;
+}
+
+.dark .Eu-right-overview p {
+  color: #e5e7eb !important;
+}
+
+/* ========================= Why Study In Europe =========================*/
+.Eu-why-study {
+  padding: 40px 20px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.Eu-why-study-h1 {
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 40px;
+  position: relative;
+  display: block;
+  color: var(--brand-blue);
+}
+
+.Eu-why-study-h1-span {
+  color: var(--accent-blue);
+  font-weight: 900;
+}
+
+.Eu-why-study-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.Eu-why-study-card {
+  background: var(--card-bg);
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  height: 100%;
+}
+
+.dark .Eu-why-study-card {
+  background: rgba(24, 24, 27, 0.8);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.Eu-why-study-icon {
+  font-size: 3rem;
+}
+
+.Eu-why-study-card-h3 {
+  font-size: 1.5rem;
+  color: var(--brand-blue);
+  margin: 15px 0 10px;
+  font-weight: 700;
+}
+
+.Eu-why-study-card-p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.dark .Eu-why-study-card-p {
+  color: #d1d5db !important;
+}
+
+/* ================= SECTION ================= */
+.uni-swiper-section {
+  padding: 70px 20px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.uni-h1 {
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--brand-blue);
+  margin-bottom: 40px;
+}
+
+.uni-h1-span {
+  color: var(--accent-blue);
+}
+
+.uni-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.dark .uni-card {
+  background: #1c1c1f;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.uni-card-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.uni-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.uni-card-body h3 {
+  font-size: 1.4rem;
+  color: var(--brand-blue);
+  font-weight: 700;
+}
+
+.uni-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-main);
+  background: var(--bg-color);
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.dark .uni-meta {
+  background: #121214;
+}
+
+.dark .uni-meta span {
+  color: #e5e7eb !important;
+}
+
+.apply-btn-uni {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: var(--brand-blue);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.apply-btn-uni:hover {
+  filter: brightness(1.2);
+}
+
+.swiper {
+  padding-bottom: 60px !important;
+}
+
+.swiper-pagination-bullet {
+  background: var(--text-muted) !important;
+  opacity: 0.5;
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--brand-blue) !important;
+  opacity: 1;
+  width: 25px !important;
+  border-radius: 10px !important;
+}
+
+@media (max-width: 768px) {
+  .Eu-overview-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .Eu-left-overview,
+  .Eu-right-overview {
+    width: 100%;
+  }
+}

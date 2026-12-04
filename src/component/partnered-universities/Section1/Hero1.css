@@ -1,0 +1,78 @@
+.university-directory {
+  --ud-ink: #132b48;
+  --ud-muted: #4b6078;
+  --ud-paper: #fff;
+  --ud-line: #d6e2ed;
+  --ud-accent: #075e65;
+  --ud-tint: #e0f4f1;
+  width: var(--public-width);
+  margin-inline: auto;
+  color: var(--ud-ink);
+}
+.dark .university-directory {
+  --ud-ink: #edf5ff;
+  --ud-muted: #bccce0;
+  --ud-paper: #17263c;
+  --ud-line: #354963;
+  --ud-accent: #9ae5dd;
+  --ud-tint: #213e49;
+}
+.university-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+}
+.university-hero-copy {
+  align-self: center;
+  padding-block: clamp(22px, 5vw, 60px);
+}
+.university-hero h1 {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(2.1rem, 5vw, 4.45rem);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  font-weight: 750;
+  text-wrap: balance;
+}
+.university-hero p { color: var(--ud-muted); margin: 14px 0 0; max-width: 54ch; line-height: 1.65; }
+.university-hero .university-hero-lead { color: var(--ud-accent); font-weight: 700; }
+.university-hero a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: 23px;
+  padding: 9px 17px;
+  border-radius: 8px;
+  background: #075e65;
+  color: #fff;
+  font-weight: 700;
+}
+.university-hero a:hover { background: #064951; }
+.university-hero-image {
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  padding: 12px 8px 22px;
+}
+.university-hero-image img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 14px #10295238);
+  transform: rotateY(-5deg);
+  transition: transform .35s ease;
+}
+@media (hover: hover) {
+  .university-hero-image:hover img { transform: rotateY(0deg) translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .university-hero-image img, .university-hero-image:hover img { transform: none; transition: none; }
+}
+
+@media (max-width: 660px) {
+  .university-hero { grid-template-columns: 1fr; }
+  .university-hero-image { max-width: 440px; margin-inline: auto; }
+}

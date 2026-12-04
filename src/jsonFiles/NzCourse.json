@@ -1,0 +1,33 @@
+﻿[
+    {
+        "id": 1,
+        "title": "Biotechnology",
+        "image": "/assets/Img/Biotechnology.jpg"
+    },
+    {
+        "id": 2,
+        "title": "Nursing & Physiotherapy",
+        "image": "/assets/Img/Nursing-Physiotherapy.jpg"
+    },
+    {
+        "id": 3,
+        "title": "Business & Management",
+        "image": "/assets/Img/Business-Management.jpg"
+    },
+    {
+        "id": 4,
+        "title": "Architecture",
+        "image": "/assets/Img/Architecture.jpg"
+    },
+    {
+        "id": 5,
+        "title": "IT & Data Science",
+        "image": "/assets/Img/C-1.avif"
+    },
+    {
+        "id": 6,
+        "title": "Engineering",
+        "image": "/assets/Img/eng.webp"
+    }
+]
+

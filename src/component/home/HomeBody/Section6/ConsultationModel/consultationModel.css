@@ -1,0 +1,410 @@
+.consultation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.consultation-modal {
+  background: white;
+  border-radius: 24px;
+  padding: 40px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.4s ease-out;
+  position: relative;
+}
+
+.booking-integration {
+  padding: 20px 0;
+}
+
+.counselling-box-mini {
+  background: #fff;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.counselling-box-mini h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.counselling-box-mini .form-row {
+  background: #fdfdfd;
+  border: 1px solid #efefef;
+  margin-bottom: 15px;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #aaa;
+  transition: opacity 0.2s ease;
+}
+
+.close-btn:hover {
+  opacity: 0.7;
+}
+
+.modal-content h2 {
+  font-size: 28px;
+  color: #002d5b;
+  margin-bottom: 15px;
+  font-weight: 800;
+}
+
+.modal-content p {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1e40af, #3b82f6);
+  transition: width 0.3s ease;
+}
+
+.answers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.answer-btn {
+  padding: 16px 20px;
+  background: #f3f6fb;
+  border: 2px solid #e0e7ff;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  font-weight: 500;
+  color: #002d5b;
+}
+
+.answer-btn:hover {
+  background: #e0e7ff;
+  border-color: #1e40af;
+  transform: translateX(5px);
+}
+
+.start-btn,
+.contact-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 12px;
+}
+
+.start-btn:hover,
+.contact-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(30, 64, 175, 0.3);
+}
+
+.success {
+  text-align: center;
+}
+
+.answers-summary {
+  background: #f0fdf4;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  border-left: 4px solid #22c55e;
+}
+
+.answers-summary p {
+  color: #166534;
+  margin: 8px 0;
+}
+
+.close-final-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.close-final-btn:hover {
+  border-color: #1e40af;
+  color: #1e40af;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .consultation-modal {
+    padding: 30px 20px;
+    max-width: 100%;
+  }
+
+  .modal-content h2 {
+    font-size: 22px;
+  }
+
+  .answer-btn {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+}
+
+/* ================================== */
+/* MODAL COMPONENT PREMIUM STYLING */
+/* ================================== */
+
+.slot-heading {
+  font-size: 22px;
+  color: #002d5b;
+  margin-bottom: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.date-picker-input {
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  width: 100%;
+  max-width: 320px;
+  font-size: 16px;
+  font-family: inherit;
+  background: #f9f9f9;
+  color: #333;
+  transition: border-color 0.3s;
+  outline: none;
+  display: block;
+  margin: 0 auto;
+}
+
+.date-picker-input:focus {
+  border-color: #1e40af;
+}
+
+.slot-booking {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+  margin-bottom: 25px;
+}
+
+.slot-btn {
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  width: 140px;
+  text-align: center;
+}
+
+.slot-btn.available {
+  background: #ffffff;
+  border: 2px solid #e0e7ff;
+  color: #1e40af;
+  cursor: pointer;
+}
+
+.slot-btn.available:hover {
+  background: #e0e7ff;
+  transform: translateY(-2px);
+}
+
+.slot-btn.selected {
+  background: #1e40af;
+  border: 2px solid #1e40af;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+}
+
+.slot-btn.booked {
+  background: #f1f5f9;
+  border: 2px solid #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* ================================== */
+/* DARK MODE SUPPORT */
+/* ================================== */
+
+.dark .consultation-modal {
+  background: #1e1e2d;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.dark .modal-content h2, 
+.dark .counselling-box-mini h2, 
+.dark .slot-heading {
+  color: #ffffff;
+}
+
+.dark .modal-content p {
+  color: #a1a1aa;
+}
+
+.dark .close-btn {
+  color: #a1a1aa;
+}
+
+.dark .answer-btn {
+  background: #27273a;
+  border-color: #3f3f46;
+  color: #e2e8f0;
+}
+
+.dark .answer-btn:hover {
+  background: #3f3f46;
+  border-color: #3b82f6;
+}
+
+.dark .close-final-btn {
+  border-color: #3f3f46;
+  color: #a1a1aa;
+}
+
+.dark .close-final-btn:hover {
+  border-color: #e2e8f0;
+  color: #e2e8f0;
+}
+
+.dark .answers-summary {
+  background: rgba(34, 197, 94, 0.1);
+  border-left-color: #22c55e;
+}
+
+.dark .answers-summary p {
+  color: #4ade80;
+}
+
+.dark .date-picker-input {
+  background: #27273a;
+  border-color: #3f3f46;
+  color: #fff;
+  color-scheme: dark; /* Adapts native calendar appearance */
+}
+
+.dark .date-picker-input:focus {
+  border-color: #3b82f6;
+}
+
+.dark .slot-btn.available {
+  background: #27273a;
+  border-color: #3f3f46;
+  color: #e2e8f0;
+}
+
+.dark .slot-btn.available:hover {
+  background: #3f3f46;
+  border-color: #3b82f6;
+}
+
+.dark .slot-btn.selected {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.dark .slot-btn.booked {
+  background: #181825;
+  border-color: #27273a;
+  color: #52525b;
+}
+
+/* ================================== */
+/* DARK MODE FORM FIXES */
+/* ================================== */
+
+.dark .counselling-box-mini {
+  background: transparent;
+}
+
+.dark .counselling-box-mini .form-row {
+  background: transparent;
+  border-color: transparent;
+}
+
+.dark .counselling-box-mini p {
+  color: #a1a1aa !important;
+}
+
+.dark .counselling-box-mini label {
+  color: #e2e8f0;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.dark .counselling-box-mini input {
+  background: #27273a !important;
+  border: 1px solid #3f3f46 !important;
+  color: #ffffff;
+}
+
+.dark .counselling-box-mini input:focus {
+  border-color: #3b82f6 !important;
+}

@@ -1,0 +1,415 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+:root {
+  --brand-main: #0a2351;
+  --brand-accent: #0c2444;
+  --bg-white: #ffffff;
+  --text-main: #0c2444;
+  --nav-height: 80px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+
+.outer-header {
+  position: relative;
+  width: 100%;
+  z-index: 1000;
+}
+
+.navbar {
+  background: linear-gradient(90deg, var(--brand-main), #22314d);
+  backdrop-filter: blur(15px);
+  height: var(--nav-height);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  width: 95vw;
+  margin: 10px 2.5%;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background 0.4s ease, backdrop-filter 0.4s ease, border 0.4s ease;
+}
+
+/* DARK MODE NAVBAR */
+.dark .navbar {
+  background: linear-gradient(90deg, #fff, #9c9fa5) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ================= CONTAINER ================= */
+
+.navbar-container {
+  width: 92%;
+  max-width: 1400px;
+  display: flex;
+  align-items: center;
+}
+
+/* ================= 3 PART LAYOUT ================= */
+
+.logo {
+  flex: 1;
+}
+
+.logo img {
+  height: 100px;
+  /* width: 150px; */
+  object-fit: contain;
+}
+
+.nav-links {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links li {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dark .nav-links li {
+  color: #020244;
+}
+
+/* ================= RIGHT ================= */
+
+.nav-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-right: 15px;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+.dark .theme-toggle {
+  background: #020244;
+  border-color: rgba(0, 0, 0, 0.2);
+  color: #fafafa;
+}
+
+.dark .theme-toggle:hover {
+  background: #27272a;
+  border-color: #fafafa;
+}
+
+/* BUTTON */
+
+.consult-btn {
+  background: linear-gradient(135deg, #ffffff, #f1f5ff);
+  color: var(--brand-main);
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ================= DROPDOWN ================= */
+
+.dropdown-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dropdown-arrow {
+  display: inline-flex;
+  align-items: center;
+  transition: transform .5s ease-in-out;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 35, 81, 0.98);
+  border-radius: 10px;
+  min-width: 200px;
+  padding: 10px 0;
+}
+
+.dark .dropdown-menu {
+  background: rgba(209, 210, 212, 0.98);
+}
+
+.dark .dropdown-item {
+  color: #020244;
+}
+
+.dropdown-item {
+  padding: 10px 20px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ================= MOBILE ICON ================= */
+
+.mobile-menu-icon {
+  display: none;
+}
+
+/* ================= TABLET & MOBILE ================= */
+
+@media (max-width: 1295px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-right {
+    display: none;
+  }
+
+  .mobile-menu-icon {
+    display: block;
+    margin-left: auto;
+  }
+
+  .mobile-menu-icon div {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    margin: 3px 0;
+    transition: all 0.3s ease-in-out;
+  }
+
+  /* Hamburger to Cross Animation */
+  .mobile-menu-icon.open .bar1 {
+    transform: translateY(9px) rotate(45deg);
+  }
+
+  .mobile-menu-icon.open .bar2 {
+    opacity: 0;
+  }
+
+  .mobile-menu-icon.open .bar3 {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+
+  .nav-links-mobile {
+    /* z-index: 1000; */
+    position: fixed;
+    top: 80px;
+    right: -100%;
+    width: 75%;
+    height: 100vh;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 30px;
+    gap: 25px;
+    transition: 0.4s;
+  }
+
+  .nav-links-mobile.active {
+    right: 0;
+  }
+
+  .nav-links-mobile li {
+    font-size: 18px;
+    color: var(--text-main);
+  }
+
+  .nav-right {
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 15px;
+  }
+
+  .nav-right .consult-btn {
+    display: none;
+  }
+
+  .mobile-consult-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 16px;
+    margin-top: 10px;
+  }
+
+  .mobile-menu-icon {
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    border: none;
+  }
+
+  .dropdown-trigger {
+    flex-wrap: wrap;
+  }
+
+  .dropdown-menu.mobile {
+    position: static;
+    background: transparent;
+    box-shadow: none;
+    padding-left: 15px;
+    width: 100%;
+    transform: none;
+    margin-top: 10px;
+  }
+
+  .dropdown-item {
+    color: var(--text-main);
+    padding: 12px 10px;
+    font-size: 16px;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(0, 0, 0, 0.05);
+    /* Slight dark hover effect for mobile */
+  }
+
+  /* DARK THEME FOR MOBILE MENU */
+  .dark .nav-links-mobile {
+    background: #1e1e2d;
+    /* Good dark theme matching */
+  }
+
+  .dark .nav-links-mobile li,
+  .dark .dropdown-menu.mobile .dropdown-item {
+    color: #ffffff;
+  }
+
+  .dark .dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ================= OVERLAY ================= */
+
+.menu-overlay {
+  position: fixed;
+  top: 5;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* background: rgb(255, 255, 255); */
+  z-index: 999;
+}
+
+/* ================= 360px FIX ================= */
+
+@media (max-width: 360px) {
+  .navbar {
+    height: 65px;
+    border-radius: 12px;
+  }
+
+  .logo img {
+    height: 70px;
+  }
+
+  .nav-links {
+    width: 45%;
+    padding: 60px 10px;
+  }
+
+  .nav-links-mobile li {
+    font-size: 16px;
+  }
+
+  .dropdown-item {
+    font-size: 13px;
+  }
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+  z-index: 1001;
+}
+/* Brand and navigation share a compact baseline. */
+.outer-header .navbar {
+  width: min(1360px, calc(100% - 32px));
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 12px 0 0;
+  border-radius: 14px;
+}
+.outer-header .navbar-container {
+  width: calc(100% - 32px);
+  gap: clamp(14px, 2vw, 28px);
+}
+.outer-header .header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1;
+}
+.outer-header .header-brand strong { font-weight: 650; }
+.outer-header .header-brand img { height: 60px; width: 60px; object-fit: contain; }
+.outer-header .nav-links { flex: 1; gap: clamp(12px, 1.3vw, 21px); }
+.outer-header .nav-links li { white-space: nowrap; font-size: 14px; }
+.outer-header .nav-links a { display: inline-block; padding: 8px 0; color: inherit; text-decoration: none; }
+.outer-header .nav-links a[aria-current="page"] { box-shadow: inset 0 -2px #91baf0; }
+.outer-header .nav-links-mobile a { color: inherit; }
+.outer-header .nav-right { flex: 0 0 auto; }
+.outer-header .consult-btn { white-space: nowrap; font-weight: 650; }
+.dark .outer-header .header-brand { color: #102952; }
+
+/* Preserve viewport anchoring for the fixed mobile drawer. */
+@media (max-width: 1295px) {
+  .outer-header .navbar { width: calc(100% - 32px); left: 16px; transform: none; }
+  .outer-header .nav-right { margin-right: 0; }
+  .outer-header .header-brand img { width: 48px; height: 48px; }
+}
+@media (max-width: 390px) {
+  .outer-header .navbar-container { width: calc(100% - 20px); gap: 8px; }
+  .outer-header .header-brand { font-size: 13px; gap: 4px; }
+  .outer-header .theme-toggle { width: 33px; height: 33px; margin-right: 0; }
+}

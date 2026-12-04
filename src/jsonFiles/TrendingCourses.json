@@ -1,0 +1,110 @@
+﻿{
+  "tabs": [
+    {
+      "id": "australia",
+      "label": "Courses in Australia"
+    },
+    {
+      "id": "new-zealand",
+      "label": "Courses in New Zealand"
+    },
+    {
+      "id": "uk",
+      "label": "Courses in the UK"
+    },
+    {
+      "id": "europe",
+      "label": "Courses in Europe"
+    },
+    {
+      "id": "canada",
+      "label": "Courses in Canada"
+    },
+    {
+      "id": "usa",
+      "label": "Courses in the USA"
+    }
+  ],
+  "courses": [
+    {
+      "id": 1,
+      "title": "IT & Data Science",
+      "image": "/assets/Img/C-1.avif"
+    },
+    {
+      "id": 2,
+      "title": "Engineering",
+      "image": "/assets/Img/eng.webp"
+    },
+    {
+      "id": 3,
+      "title": "Biotechnology",
+      "image": "/assets/Img/Biotechnology.jpg"
+    },
+    {
+      "id": 4,
+      "title": "Nursing & Physiotherapy",
+      "image": "/assets/Img/Nursing-Physiotherapy.jpg"
+    },
+    {
+      "id": 5,
+      "title": "Business & Management",
+      "image": "/assets/Img/Business-Management.jpg"
+    },
+    {
+      "id": 6,
+      "title": "Architecture",
+      "image": "/assets/Img/Architecture.jpg"
+    }
+  ],
+  "courseOrder": {
+    "australia": [
+      4,
+      1,
+      2,
+      5,
+      6,
+      3
+    ],
+    "new-zealand": [
+      5,
+      3,
+      4,
+      1,
+      6,
+      2
+    ],
+    "uk": [
+      1,
+      2,
+      5,
+      3,
+      4,
+      6
+    ],
+    "europe": [
+      6,
+      4,
+      3,
+      2,
+      1,
+      5
+    ],
+    "canada": [
+      3,
+      5,
+      1,
+      2,
+      4,
+      6
+    ],
+    "usa": [
+      2,
+      1,
+      6,
+      5,
+      3,
+      4
+    ]
+  }
+}

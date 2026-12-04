@@ -1,0 +1,211 @@
+.popular-study {
+  padding: clamp(42px, 6vw, 80px) clamp(16px, 4vw, 48px);
+  background: #f2f6fb;
+  scroll-margin-top: 105px;
+}
+
+.popular-study-inner {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.popular-study h2 {
+  margin: 0 0 28px;
+  color: #102952;
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: 1.16;
+}
+
+.popular-study-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.popular-study-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dce5f1;
+  border-radius: 12px;
+  background: white;
+  color: #102952;
+  text-decoration: none;
+  box-shadow: 0 3px 12px #1029520b;
+  transition: box-shadow .2s, transform .2s;
+}
+
+.popular-study .popular-study-card:hover {
+  text-decoration: none;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px #10295219;
+}
+
+.popular-study-card:focus-visible {
+  outline: 3px solid #3678ce;
+  outline-offset: 3px;
+}
+
+.popular-study-media {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #dce5f1;
+}
+
+.popular-study-media > .popular-study-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.popular-study-flag {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  width: 34px;
+  height: 34px;
+  border: 2px solid white;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 6px #0005;
+}
+
+.popular-study-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 17px 18px;
+}
+
+.popular-study-details h3 {
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.popular-study-details p {
+  margin: 0 0 8px;
+  color: #465873;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.popular-study-details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: #164c94;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dark .popular-study { background: #0c1525; }
+.dark .popular-study h2,
+.dark .popular-study-card { color: #eef5ff; }
+.dark .popular-study-card { background: #14233b; border-color: #2d415e; }
+.dark .popular-study-details p { color: #c1cde0; }
+.dark .popular-study-details span { color: #9cc9ff; }
+
+@media (max-width: 860px) {
+  .popular-study-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .popular-study-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popular-study-card { transition: none; }
+  .popular-study .popular-study-card:hover { transform: none; }
+}
+
+.popular-study-inner { max-width: 1450px; }
+.popular-study-controls { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+.popular-study-controls button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #7893b8;
+  border-radius: 50%;
+  color: #fff;
+  background: #132e56;
+  cursor: pointer;
+}
+.popular-study-controls button:hover { background: #255186; }
+.popular-study-controls button:focus-visible { outline: 3px solid #3678ce; outline-offset: 3px; }
+.popular-study .popular-study-grid {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 4px 4px 13px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.popular-study .popular-study-card {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 clamp(170px, 19%, 260px);
+  min-width: 0;
+  height: clamp(310px, 30vw, 470px);
+  justify-content: flex-end;
+  scroll-snap-align: start;
+  border: 0;
+  color: #fff;
+  background: #102952;
+}
+.popular-study-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #0c1d3a05 20%, #071932dd 93%);
+}
+.popular-study-card .popular-study-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  aspect-ratio: auto;
+}
+.popular-study-card .popular-study-flag {
+  position: absolute;
+  z-index: 1;
+  bottom: 145px;
+  left: 17px;
+  width: 41px;
+  height: 41px;
+}
+.popular-study-card .popular-study-details { flex: none; min-height: 139px; gap: 5px; padding: 11px 17px 15px; }
+.popular-study-card .popular-study-details h3 { line-height: 1.2; }
+.popular-study-card .popular-study-details p { color: #e2ebfa; font-size: 12px; }
+.popular-study-card .popular-study-details span { color: #f1d299; }
+@media (max-width: 520px) {
+  .popular-study .popular-study-card { flex-basis: 72%; }
+}
+
+.popular-study .popular-study-grid { scrollbar-width: none; }
+.popular-study .popular-study-grid::-webkit-scrollbar { display: none; }
+.popular-study-card .popular-study-details h3 { color: #fff; }
+
+.popular-study .popular-study-controls button {
+  box-sizing: border-box;
+  padding: 0;
+  line-height: 1;
+}
+.popular-study .popular-study-controls button > svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+

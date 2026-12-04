@@ -1,0 +1,662 @@
+[
+  {
+    "name": "University of Toronto",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/University_of_Toronto.png",
+    "city": "Toronto",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.utoronto.ca/",
+    "images": "..//assets/Img/canada/University-of-Toronto.webp"
+  },
+  {
+    "name": "York University",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/York_University.png",
+    "city": "Toronto",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.yorku.ca/",
+    "images": "..//assets/Img/canada/York University.jpeg"
+  },
+  {
+    "name": "Toronto Metropolitan University (TMU)",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Toronto_Metropolitan_University.jpg",
+    "city": "Toronto",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.torontomu.ca/",
+    "images": "..//assets/Img/canada/Toronto Metropolitan University (TMU).jpeg"
+  },
+  {
+    "name": "University of Waterloo",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/University_of_Waterloo.jpg",
+    "city": "Waterloo",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://uwaterloo.ca/",
+    "images": "..//assets/Img/canada/University of Waterloo.jpeg"
+  },
+  {
+    "name": "McMaster University",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/McMaster_University.jpg",
+    "city": "Hamilton",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.mcmaster.ca/",
+    "images": "/assets/Img/canada/Hamilton_Hall_at_McMaster_University.jpg.jpeg"
+  },
+  {
+    "name": "Western University",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Western_University.png",
+    "city": "London",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.uwo.ca/",
+    "images": "..//assets/Img/canada/Western_University.jpg.jpeg"
+  },
+  {
+    "name": "Queenâ€™s University",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Queens_University.jpg",
+    "city": "Kingston",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.queensu.ca/",
+    "images": "..//assets/Img/canada/Queenâ€™s University â€“ Kingston.jpeg"
+  },
+  {
+    "name": "University of Ottawa",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/University_of_Ottawa.jpg",
+    "city": "Ottawa",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.uottawa.ca/",
+    "images": "..//assets/Img/canada/University of Ottawa â€“ Ottawa.jpeg"
+  },
+  {
+    "name": "Carleton University",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Carleton_University.png",
+    "city": "Ottawa",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://carleton.ca/",
+    "images": "..//assets/Img/canada/Carleton University â€“ Ottawa.jpeg"
+  },
+  {
+    "name": "Humber College",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Humber_College.jpg",
+    "city": "Toronto",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://humber.ca/",
+    "images": "..//assets/Img/canada/Humber College â€“ Toronto.jpeg"
+  },
+  {
+    "name": "Seneca College",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Seneca_College.jpg",
+    "city": "Toronto",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.senecacollege.ca/",
+    "images": "..//assets/Img/canada/Seneca College â€“ Toronto.jpeg"
+  },
+  {
+    "name": "George Brown College",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/George_Brown_College.jpg",
+    "city": "Toronto",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.georgebrown.ca/",
+    "images": "..//assets/Img/canada/George Brown College â€“ Toronto.jpeg"
+  },
+  {
+    "name": "Centennial College",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Centennial_College.jpg",
+    "city": "Toronto",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.centennialcollege.ca/",
+    "images": "..//assets/Img/canada/Centennial College â€“ Toronto.jpeg"
+  },
+  {
+    "name": "Sheridan College",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Sheridan_College.png",
+    "city": "Oakville",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.sheridancollege.ca/",
+    "images": "..//assets/Img/canada/Sheridan College.webp"
+  },
+  {
+    "name": "Fanshawe College",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Fanshawe_College.png",
+    "city": "London",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.fanshawec.ca/",
+    "images": "..//assets/Img/canada/Fanshawe College â€“ London.jpeg"
+  },
+  {
+    "name": "Conestoga College",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Conestoga_College.jpg",
+    "city": "Kitchener",
+    "region": "Ontario",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.conestogac.on.ca/",
+    "images": "..//assets/Img/canada/Conestoga College â€“ Kitchener.jpeg"
+  },
+  {
+    "name": "University of British Columbia (UBC)",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/University_of_British_Columbia.png",
+    "city": "Vancouver",
+    "region": "British Columbia",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.ubc.ca/",
+    "images": "..//assets/Img/canada/University of British Columbia (UBC) â€“ Vancouver.jpeg"
+  },
+  {
+    "name": "Simon Fraser University (SFU)",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Simon_Fraser_University.png",
+    "city": "Burnaby",
+    "region": "British Columbia",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.sfu.ca/",
+    "images": "..//assets/Img/canada/Simon Fraser University (SFU).jpeg"
+  },
+  {
+    "name": "University of Victoria (UVic)",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/University_of_Victoria.jpg",
+    "city": "Victoria",
+    "region": "British Columbia",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.uvic.ca/",
+    "images": "..//assets/Img/canada/University of Victoria (UVic) â€“ Victoria.jpeg"
+  },
+  {
+    "name": "Thompson Rivers University (TRU)",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Thompson_Rivers_University.png",
+    "city": "Kamloops",
+    "region": "British Columbia",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.tru.ca/",
+    "images": "..//assets/Img/canada/Thompson Rivers University (TRU) â€“ Kamloops.jpeg"
+  },
+  {
+    "name": "Douglas College",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Douglas_College.jpeg",
+    "city": "New Westminster",
+    "region": "British Columbia",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.douglascollege.ca/",
+    "images": "..//assets/Img/canada/Douglas College â€“ New Westminster.jpeg"
+  },
+  {
+    "name": "Langara College",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Langara_College.jpg",
+    "city": "Vancouver",
+    "region": "British Columbia",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://langara.ca/",
+    "images": "..//assets/Img/canada/Langara_College.webp"
+  },
+  {
+    "name": "Vancouver Community College (VCC)",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Vancouver_Community_College.png",
+    "city": "Vancouver",
+    "region": "British Columbia",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.vcc.ca/",
+    "images": "..//assets/Img/canada/Vancouver Community College (VCC) â€“ Vancouver.jpeg"
+  },
+  {
+    "name": "University of Alberta",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/University_of_Alberta.jpg",
+    "city": "Edmonton",
+    "region": "Alberta",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.ualberta.ca/",
+    "images": "..//assets/Img/canada/University of Alberta â€“ Edmonton.jpeg"
+  },
+  {
+    "name": "University of Calgary",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/University_of_Calgary.png",
+    "city": "Calgary",
+    "region": "Alberta",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.ucalgary.ca/",
+    "images": "..//assets/Img/canada/University of Calgary â€“ Calgary.jpeg"
+  },
+  {
+    "name": "Mount Royal University",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Mount_Royal_University.webp",
+    "city": "Calgary",
+    "region": "Alberta",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.mtroyal.ca/",
+    "images": "..//assets/Img/canada/Mount Royal University â€“ Calgary.jpeg"
+  },
+  {
+    "name": "Bow Valley College",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Bow_Valley_College.png",
+    "city": "Calgary",
+    "region": "Alberta",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://bowvalleycollege.ca/",
+    "images": "..//assets/Img/canada/Bow Valley College â€“ Calgary.jpeg"
+  },
+  {
+    "name": "Northern Alberta Institute of Technology (NAIT)",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Northern_Alberta_Institute_of_Technology.png",
+    "city": "Edmonton",
+    "region": "Alberta",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.nait.ca/",
+    "images": "..//assets/Img/canada/Northern Alberta Institute of Technology (NAIT) â€“ Edmonton.jpeg"
+  },
+  {
+    "name": "Southern Alberta Institute of Technology (SAIT)",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Southern_Alberta_Institute_of_Technology.jpg",
+    "city": "Calgary",
+    "region": "Alberta",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.sait.ca/",
+    "images": "..//assets/Img/canada/Southern Alberta Institute of Technology (SAIT) â€“ Calgary.jpeg"
+  },
+  {
+    "name": "McGill University",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/McGill_University.png",
+    "city": "Montreal",
+    "region": "Quebec",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.mcgill.ca/",
+    "images": "..//assets/Img/canada/McGill University â€“ Montreal.jpeg"
+  },
+  {
+    "name": "Concordia University",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Concordia_University.jpg",
+    "city": "Montreal",
+    "region": "Quebec",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.concordia.ca/",
+    "images": "..//assets/Img/canada/Concordia University â€“ Montreal.jpeg"
+  },
+  {
+    "name": "UniversitÃ© de MontrÃ©al",
+    "country": "Canada",
+    "logo": "/assets/Logo/Canada/Université_de_Montréal.jpg",
+    "city": "Montreal",
+    "region": "Quebec",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.umontreal.ca/",
+    "images": "..//assets/Img/canada/UniversitÃ© de MontrÃ©al â€“ Montreal.jpeg"
+  },
+  {
+    "name": "Dawson College",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Dawson_College.jpg",
+    "city": "Montreal",
+    "region": "Quebec",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.dawsoncollege.qc.ca/",
+    "images": "..//assets/Img/canada/Dawson College â€“ Montreal.png"
+  },
+  {
+    "name": "Lasalle College",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Lasalle_College.jpg",
+    "city": "Montreal",
+    "region": "Quebec",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.lasallecollege.com/",
+    "images": "..//assets/Img/canada/Lasalle College â€“ Montreal.jpg.jpeg"
+  },
+  {
+    "name": "University of Manitoba",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/University_of_Manitoba.jpg",
+    "city": "Winnipeg",
+    "region": "Manitoba",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://umanitoba.ca/",
+    "images": "..//assets/Img/canada/University of Manitoba â€“ Winnipeg.jpeg"
+  },
+  {
+    "name": "University of Winnipeg",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/University_of_Winnipeg.jpg",
+    "city": "Winnipeg",
+    "region": "Manitoba",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.uwinnipeg.ca/",
+    "images": "..//assets/Img/canada/University of Winnipeg â€“ Winnipeg.jpeg"
+  },
+  {
+    "name": "Red River College Polytechnic",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Red_River_College_Polytechnic.webp",
+    "city": "Winnipeg",
+    "region": "Manitoba",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.rrc.ca/",
+    "images": "..//assets/Img/canada/Red River College Polytechnic â€“ Winnipeg.jpeg"
+  },
+  {
+    "name": "University of Saskatchewan",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/University_of_Saskatchewan.jpg",
+    "city": "Saskatoon",
+    "region": "Saskatchewan",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.usask.ca/",
+    "images": "..//assets/Img/canada/University of Saskatchewan â€“ Saskatoon.jpeg"
+  },
+  {
+    "name": "University of Regina",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/University-of_Regina.png",
+    "city": "Regina",
+    "region": "Saskatchewan",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.uregina.ca/",
+    "images": "..//assets/Img/canada/University of Regina â€“ Regina.jpeg"
+  },
+  {
+    "name": "Saskatchewan Polytechnic",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Saskatchewan_Polytechnic.jpg",
+    "city": "Saskatoon",
+    "region": "Saskatchewan",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://saskpolytech.ca/",
+    "images": "..//assets/Img/canada/Saskatchewan Polytechnic.jpg.jpeg"
+  },
+  {
+    "name": "Dalhousie University",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Dalhousie_University.jpg",
+    "city": "Halifax",
+    "region": "Nova Scotia",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.dal.ca/",
+    "images": "..//assets/Img/canada/Dalhousie University â€“ Halifax (Nova Scotia).jpeg"
+  },
+  {
+    "name": "University of New Brunswick (UNB)",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/University_of_New_Brunswick.png",
+    "city": "Fredericton",
+    "region": "New Brunswick",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.unb.ca/",
+    "images": "..//assets/Img/canada/University of New Brunswick (UNB) â€“ Fredericton.jpeg"
+  },
+  {
+    "name": "Nova Scotia Community College (NSCC)",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/Nova_Scotia_Community_College.png",
+    "city": "Halifax",
+    "region": "Nova Scotia",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.nscc.ca/",
+    "images": "..//assets/Img/canada/Nova Scotia Community College (NSCC) â€“ Halifax.jpeg"
+  },
+  {
+    "name": "College of the North Atlantic",
+    "country": "Canada",
+    "logo": "./assets/Logo/Canada/College_of_the_North_Atlantic.jpg",
+    "city": "St. John's",
+    "region": "Newfoundland and Labrador",
+    "type_of_course": [
+      "Bachelor's",
+      "Master's",
+      "Diploma"
+    ],
+    "fees_approx": "15000 - 45000 CAD per year",
+    "link": "https://www.cna.nl.ca/",
+    "images": "..//assets/Img/canada/College of the North Atlantic â€“ Newfoundland.jpeg"
+  }
+]
