@@ -1,25 +1,15 @@
-import { MongoClient } from "mongodb";
-
-const uri = process.env.MONGODB_URI;
-let clientPromise;
+import { getMongoClient } from "../server/mongodb.js";
+import process from "node:process";
 
 export async function GET() {
   const headers = { "Cache-Control": "no-store" };
 
-  if (!uri) {
+  if (!process.env.MONGODB_URI) {
     return Response.json({ mongodb: "not_configured" }, { status: 503, headers });
   }
 
   try {
-    if (!clientPromise) {
-      const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 });
-      clientPromise = client.connect().catch((error) => {
-        clientPromise = undefined;
-        throw error;
-      });
-    }
-
-    const client = await clientPromise;
+    const client = await getMongoClient();
     await client.db("admin").command({ ping: 1 });
     return Response.json({ mongodb: "connected" }, { headers });
   } catch (error) {

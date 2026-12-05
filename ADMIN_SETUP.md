@@ -1,24 +1,43 @@
-# Website admin setup
+# Website admin and MongoDB setup
 
-The admin panel is available at `/admin`. It uses the Firebase project already configured by `src/firebase.js`.
+The admin panel is available at `/admin`. It uses a server-verified admin ID/password and a signed, HTTP-only session cookie. Credentials are never bundled into the browser.
 
-## One-time Firebase setup
+## Vercel environment variables
 
-1. In Firebase Authentication, enable **Email/Password** and create the account you will use as the site administrator. The website does not offer public account creation.
-2. Sign in at `/admin`. The access screen shows that account's Firebase user ID.
-3. In Firestore, create `siteAdmins/{USER_ID}` and add the field `role` with the string value `admin`.
-4. Merge the matches in `firestore.cms.rules` into the existing Firestore rules and publish them. Keep your current rules for bookings, slots, and any other app collections.
+Set these variables for the Vercel project and redeploy:
+
+- `ADMIN_LOGIN_ID`: the admin username/ID.
+- `ADMIN_LOGIN_PASSWORD`: a long, unique admin password.
+- `ADMIN_SESSION_SECRET`: a randomly generated secret with at least 32 characters. Generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
+- `MONGODB_URI`: the MongoDB connection string, including the database name.
+- `VITE_CLOUDINARY_CLOUD_NAME` and `VITE_CLOUDINARY_UPLOAD_PRESET`: needed for image uploads.
+
+Never use `VITE_` on admin credentials, and never commit real environment values. Admin sessions expire after eight hours.
+
+## MongoDB collections
+
+The server uses the database named in `MONGODB_URI` and these collections:
+
+- `siteContent`: CMS documents, with each document ID stored as `_id`.
+- `slots`: consultation slots, with each slot ID stored as `_id` and fields such as `time` and `status`.
+- `bookings`: consultation requests/bookings. Confirmed slots are protected against duplicate bookings for the same date and time.
+
+## Move existing data before disconnecting Firebase
+
+This code no longer connects to Firebase. Export the existing `siteContent`, `slots`, and `bookings` records to JSON and import them into MongoDB before relying on the replacement APIs. Preserve each Firestore document ID as MongoDB `_id`; retain fields such as `date`, `slot_id`, `slot_time`, `time`, and `status`. The import file must have this shape:
+
+```json
+{
+  "siteContent": [{ "_id": "home", "title": "..." }],
+  "slots": [{ "_id": "slot-id", "time": "10:00", "status": "available" }],
+  "bookings": [{ "_id": "booking-id", "date": "2026-12-05", "slot_time": "10:00" }]
+}
+```
+
+Set `MONGODB_URI` in a local `.env`, then run `node --env-file=.env scripts/import-mongo-json.js firestore-export.json`. Import is repeatable and updates matching IDs without deleting other MongoDB records. Back up both databases and verify imported CMS pages, slots, and bookings before disconnecting Firebase or deleting its data.
+
+Public website content reads use `/api/site-content`; the admin uses protected `/api/admin-*` routes. Booking availability and submissions use `/api/booking-slots` and `/api/bookings`.
 
 ## Cloudinary image uploads
 
-1. Create a Cloudinary **unsigned upload preset**. Restrict it to image formats, set a 10 MB maximum file size, and use a `pangaea/site-content` folder.
-2. Set `VITE_CLOUDINARY_CLOUD_NAME` and `VITE_CLOUDINARY_UPLOAD_PRESET` in your local `.env` and in Vercel's environment variables. `.env.example` lists the required names.
-3. Keep the Cloudinary API secret out of `.env.example`, browser code, and Git. The unsigned preset is public, so apply the format and size restrictions in Cloudinary.
-
-After setup, sign in again at `/admin`. Choose a page from the left panel, open a section, edit its text, image URL, links, or list items, then select **Publish changes**. Image uploads go to Cloudinary; the resulting secure URL is saved with the page content when you publish. Existing files in `public/assets` continue to work and are not migrated automatically. The public page subscribes to its content document and updates when it is published.
-
-## Pages and data in the editor
-
-The editor starts with the website's current content as defaults. It covers site header and footer settings, the homepage sections, the six study destination datasets (including cards, universities, courses, and FAQs), course catalog, partner universities, blog listings and article copy, and the About, Contact, PTE, Terms, Privacy, and counselling pages.
-
-Some long-form pages keep their existing layout until you enter a replacement body in their editor. Once a body is published for a blog article or policy page, the page renders that content with the editable title and image.
+Create an unsigned upload preset restricted to image formats, with a 10 MB maximum file size and a `pangaea/site-content` folder. Configure the two `VITE_CLOUDINARY_*` variables in Vercel. The unsigned preset is public, so apply upload restrictions in Cloudinary.

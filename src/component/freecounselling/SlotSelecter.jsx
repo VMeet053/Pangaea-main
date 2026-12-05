@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { collection, getDocs, query, orderBy, where } from "firebase/firestore";
-import { db } from "../../firebase";
 import { useLocation } from "react-router-dom";
 import { useSiteContent } from "../../cms/SiteContent";
+import { requestJson } from "../../utils/api";
 import "./FreeCounselling.css";
 
 function SlotSelector({ selectedSlot, setSelectedSlot, selectedDate, setSelectedDate, showDatePicker = false }) {
@@ -21,18 +20,16 @@ function SlotSelector({ selectedSlot, setSelectedSlot, selectedDate, setSelected
     if (!selectedDate) return;
     let active = true;
 
-    const slotsQuery = query(collection(db, "slots"), orderBy("time", "asc"));
-    const bookingsQuery = query(collection(db, "bookings"), where("date", "==", selectedDate));
-
-    Promise.all([getDocs(slotsQuery), getDocs(bookingsQuery)])
-      .then(([slotSnapshot, bookingSnapshot]) => {
+    const query = new URLSearchParams({ date: selectedDate });
+    requestJson(`/api/booking-slots?${query}`)
+      .then(({ slots: nextSlots, bookedSlotIds }) => {
         if (!active) return;
-        setSlots(slotSnapshot.docs.map((doc) => ({ ...doc.data(), id: doc.id })));
-        setBookedTimes(bookingSnapshot.docs.map((doc) => doc.data().slot_id));
+        setSlots(nextSlots);
+        setBookedTimes(bookedSlotIds);
         setAvailability({ date: selectedDate });
       })
-      .catch(() => {
-        if (active) setAvailability({ date: selectedDate, failed: true });
+      .catch((error) => {
+        if (active) setAvailability({ date: selectedDate, failed: true, error: error.message });
       });
 
     return () => { active = false; };
@@ -57,7 +54,8 @@ function SlotSelector({ selectedSlot, setSelectedSlot, selectedDate, setSelected
         </label>
       )}
       {isLoading && <p className="slot-message" role="status">Checking available times…</p>}
-      {selectedDate && !isLoading && !hasSlots && (
+      {failed && <p className="slot-message" role="alert">{availability.error || "Could not load consultation availability."}</p>}
+      {selectedDate && !isLoading && !failed && !hasSlots && (
         <div className="preferred-slot">
           <label htmlFor="preferred-consultation-time">Preferred time (IST)</label>
           <input

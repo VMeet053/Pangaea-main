@@ -1,8 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { doc, onSnapshot } from "firebase/firestore";
 import { useLocation } from "react-router-dom";
-import { db } from "../firebase";
 import { CMS_DEFAULTS, ROUTE_TO_CMS_PAGE } from "./registry";
+import { requestJson } from "../utils/api";
 
 const SiteContentContext = createContext({ content: {}, errors: {} });
 
@@ -27,15 +26,25 @@ export function SiteContentProvider({ children }) {
 
   useEffect(() => {
     if (!ids.length) return undefined;
-    const cleanups = ids.map((id) => onSnapshot(
-      doc(db, "siteContent", id),
-      (snapshot) => {
-        setDocuments((current) => ({ ...current, [id]: snapshot.exists() ? snapshot.data() : undefined }));
-        setErrors((current) => ({ ...current, [id]: "" }));
-      },
-      (error) => setErrors((current) => ({ ...current, [id]: error.message })),
-    ));
-    return () => cleanups.forEach((unsubscribe) => unsubscribe());
+    let active = true;
+    const loadContent = async () => {
+      try {
+        const query = new URLSearchParams({ ids: ids.join(",") });
+        const { documents: nextDocuments } = await requestJson(`/api/site-content?${query}`);
+        if (!active) return;
+        setDocuments((current) => ({ ...current, ...Object.fromEntries(ids.map((id) => [id, nextDocuments[id] || undefined])) }));
+        setErrors((current) => ({ ...current, ...Object.fromEntries(ids.map((id) => [id, ""])) }));
+      } catch (error) {
+        if (active) setErrors((current) => ({ ...current, ...Object.fromEntries(ids.map((id) => [id, error.message])) }));
+      }
+    };
+
+    loadContent();
+    const interval = window.setInterval(loadContent, 30000);
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+    };
   }, [ids]);
 
   const value = useMemo(() => ({ documents, errors }), [documents, errors]);

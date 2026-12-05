@@ -1,11 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
-import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
-import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
-import { ArrowUpRight, Check, ChevronDown, CircleHelp, FileImage, Globe2, LayoutDashboard, LogOut, Plus, Save, Search, ShieldCheck, Trash2, Upload } from "lucide-react";
-import { auth, db } from "../firebase";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ArrowUpRight, Check, ChevronDown, FileImage, Globe2, LayoutDashboard, LogOut, Plus, Save, Search, ShieldCheck, Trash2, Upload } from "lucide-react";
 import { CMS_DEFAULTS, CMS_PAGES } from "./registry";
 import { mergeContent } from "./SiteContent";
 import { uploadImageToCloudinary } from "../utils/cloudinary";
+import { requestJson } from "../utils/api";
 import "./admin.css";
 
 const copyDefaults = (pageId) => structuredClone(CMS_DEFAULTS[pageId] || {});
@@ -15,10 +13,6 @@ const LOCAL_DEMO_CREDENTIALS = {
 };
 const localDemoAvailable = import.meta.env.DEV
   && ["localhost", "127.0.0.1"].includes(window.location.hostname);
-const cleanSnapshot = (snapshot) => {
-  const { updatedAt: _updatedAt, updatedBy: _updatedBy, ...content } = snapshot;
-  return content;
-};
 
 function prettyLabel(value) {
   return String(value)
@@ -133,22 +127,20 @@ export default function AdminPanel() {
 
   useEffect(() => {
     if (demoMode) return undefined;
-    return onAuthStateChanged(auth, async (nextUser) => {
-      setUser(nextUser);
-      setAuthError("");
-      if (!nextUser) {
+    let active = true;
+    requestJson("/api/admin-session")
+      .then(({ adminId }) => {
+        if (!active) return;
+        setUser({ uid: adminId, email: adminId });
+        setAdminStatus("admin");
+      })
+      .catch((error) => {
+        if (!active) return;
+        setUser(null);
         setAdminStatus("signed-out");
-        return;
-      }
-      setAdminStatus("checking");
-      try {
-        const adminRecord = await getDoc(doc(db, "siteAdmins", nextUser.uid));
-        setAdminStatus(adminRecord.exists() && adminRecord.data().role === "admin" ? "admin" : "not-admin");
-      } catch (error) {
-        setAdminStatus("rules-error");
-        setAuthError(error.message);
-      }
-    });
+        if (error.status !== 401) setAuthError(error.message);
+      });
+    return () => { active = false; };
   }, [demoMode]);
 
   const selectedPage = CMS_PAGES.find((page) => page.id === selectedId) || CMS_PAGES[0];
@@ -158,8 +150,7 @@ export default function AdminPanel() {
     return groups;
   }, {}), [search]);
 
-  const loadPage = async (pageId) => {
-    setSelectedId(pageId);
+  const loadPage = useCallback(async (pageId) => {
     setLoading(true);
     setDirty(false);
     setNotice("");
@@ -170,20 +161,29 @@ export default function AdminPanel() {
       return;
     }
     try {
-      const snapshot = await getDoc(doc(db, "siteContent", pageId));
-      setDraft(snapshot.exists() ? mergeContent(copyDefaults(pageId), cleanSnapshot(snapshot.data())) : copyDefaults(pageId));
+      const query = new URLSearchParams({ id: pageId });
+      const { content } = await requestJson(`/api/admin-content?${query}`);
+      setDraft(content ? mergeContent(copyDefaults(pageId), content) : copyDefaults(pageId));
     } catch (error) {
+      if (error.status === 401) {
+        setUser(null);
+        setAdminStatus("signed-out");
+      }
       setDraft(copyDefaults(pageId));
-      setNotice(`Could not load the saved version. The local default is open. ${error.message}`);
+      setNotice(`Could not load the saved version from MongoDB. The local default is open. ${error.message}`);
     } finally {
       setLoading(false);
     }
-  };
+  }, [demoMode]);
+
+  useEffect(() => {
+    if (adminStatus === "admin") loadPage(selectedId);
+  }, [adminStatus, loadPage, selectedId]);
 
   const handleSelectPage = (pageId) => {
     if (pageId === selectedId) return;
     if (dirty && !window.confirm("Discard your unsaved edits and open another page?")) return;
-    loadPage(pageId);
+    setSelectedId(pageId);
   };
 
   const save = async () => {
@@ -196,14 +196,18 @@ export default function AdminPanel() {
       return;
     }
     try {
-      await setDoc(doc(db, "siteContent", selectedId), {
-        ...draft,
-        updatedAt: serverTimestamp(),
-        updatedBy: user.email || user.uid,
+      const query = new URLSearchParams({ id: selectedId });
+      await requestJson(`/api/admin-content?${query}`, {
+        method: "PUT",
+        body: JSON.stringify(draft),
       });
       setDirty(false);
-      setNotice("Changes published. The public page updates as soon as it receives the Firestore update.");
+      setNotice("Changes published to MongoDB. Public pages refresh the saved content automatically.");
     } catch (error) {
+      if (error.status === 401) {
+        setUser(null);
+        setAdminStatus("signed-out");
+      }
       setNotice(`Could not publish changes. ${error.message}`);
     } finally {
       setSaving(false);
@@ -217,26 +221,37 @@ export default function AdminPanel() {
       setDemoMode(true);
       setUser({ uid: "local-demo", email: LOCAL_DEMO_CREDENTIALS.email });
       setAdminStatus("admin");
-      setNotice("Local demo mode: changes won't be published to Firebase.");
+      setNotice("Local demo mode: changes won't be published.");
       return;
     }
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const result = await requestJson("/api/admin-login", {
+        method: "POST",
+        body: JSON.stringify({ id: email, password }),
+      });
+      setUser({ uid: result.adminId, email: result.adminId });
+      setAdminStatus("admin");
+      setPassword("");
+      setAuthError("");
     } catch (error) {
-      setAuthError(error.message);
+      setNotice(`Could not sign out. ${error.message}`);
     }
   };
 
-  if (adminStatus === "signed-out" || !user) {
+  if (adminStatus === "loading") {
+    return <main className="admin-gate"><div className="admin-spinner" /><p>Checking admin access…</p></main>;
+  }
+
+  if (!user || adminStatus === "signed-out") {
     return (
       <main className="admin-login-page">
         <section className="admin-login-card">
           <div className="admin-brand-mark"><ShieldCheck size={24} /></div>
           <p className="admin-kicker">PANGAEA PATHWAYS</p>
           <h1>Website Admin</h1>
-          <p className="admin-login-copy">Sign in with your Firebase admin account to manage website pages, content, and images.</p>
+          <p className="admin-login-copy">Sign in with the admin ID and password configured in Vercel.</p>
           <form onSubmit={login}>
-            <label>Email address<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="username" required /></label>
+            <label>Admin ID<input type="text" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="username" required /></label>
             <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required /></label>
             {authError && <p className="admin-error">{authError}</p>}
             <button type="submit" className="admin-primary-button">Sign in to admin</button>
@@ -244,32 +259,6 @@ export default function AdminPanel() {
           {localDemoAvailable && <p className="admin-login-copy">Local preview: <code>{LOCAL_DEMO_CREDENTIALS.email}</code> / <code>{LOCAL_DEMO_CREDENTIALS.password}</code>. Demo edits stay local.</p>}
           <a className="admin-back-link" href="/">← Back to website</a>
         </section>
-      </main>
-    );
-  }
-
-  if (adminStatus === "checking" || adminStatus === "loading") {
-    return <main className="admin-gate"><div className="admin-spinner" /><p>Checking admin access…</p></main>;
-  }
-
-  if (adminStatus !== "admin") {
-    return (
-      <main className="admin-gate">
-        <div className="admin-denied-icon"><CircleHelp size={25} /></div>
-        <h1>Admin access is not enabled for this account</h1>
-        <p>Sign in works, but this Firebase user is not listed as an approved website admin.</p>
-        <div className="admin-setup-note">
-          <b>One-time Firebase setup</b>
-          <ol>
-            <li>In Firebase Authentication, enable Email/Password and add your admin user.</li>
-            <li>Copy this user ID: <code>{user.uid}</code></li>
-            <li>In Firestore, create <code>siteAdmins/{user.uid}</code> with <code>{'{ role: "admin" }'}</code>.</li>
-            <li>Merge <code>firestore.cms.rules</code> into your current Firestore rules.</li>
-          </ol>
-        </div>
-        {authError && <p className="admin-error">{authError}</p>}
-        <button className="admin-secondary-button" onClick={() => signOut(auth)}>Sign out</button>
-        <a className="admin-back-link" href="/">← Back to website</a>
       </main>
     );
   }
@@ -295,7 +284,16 @@ export default function AdminPanel() {
             setEmail("");
             setPassword("");
           } else {
-            await signOut(auth);
+            try {
+              await requestJson("/api/admin-logout", { method: "POST" });
+              setUser(null);
+              setAdminStatus("signed-out");
+              setEmail("");
+              setPassword("");
+              setAuthError("");
+            } catch (error) {
+              setAuthError(error.message);
+            }
           }
         }}><LogOut size={15} /> Sign out</button></div>
       </aside>

@@ -2,12 +2,11 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import { collection, addDoc, doc, getDoc, query, where, getDocs } from "firebase/firestore";
-import { db } from "../../firebase";
 import emailjs from "emailjs-com";
 import { EMAILJS_CONFIG } from "../../utils/emailConfig";
 import { useLocation } from "react-router-dom";
 import { useSiteContent } from "../../cms/SiteContent";
+import { requestJson } from "../../utils/api";
 
 // 1. Define Validation Schema
 const schema = yup.object().shape({
@@ -44,56 +43,17 @@ function BookingForm({ selectedSlot, selectedDate, insideModal = false }) {
     }
 
     try {
-      if (selectedSlot.requested) {
-        await addDoc(collection(db, "bookings"), {
-          ...data,
-          date: selectedDate,
-          preferred_time: selectedSlot.time,
-          time_zone: "Asia/Kolkata",
-          status: "pending",
-          created_at: new Date().toISOString(),
-        });
+      const result = await requestJson("/api/bookings", {
+        method: "POST",
+        body: JSON.stringify({ booking: data, selectedSlot, date: selectedDate }),
+      });
+
+      if (result.requested) {
         alert("Consultation request received. Our team will confirm your preferred time.");
         window.location.reload();
         return;
       }
-      // 1️⃣ Check if slot physically exists in Firebase
-      const slotRef = doc(db, "slots", selectedSlot.id);
-      const slotSnap = await getDoc(slotRef);
 
-      if (!slotSnap.exists()) {
-        alert("Error: Slot does not exist in Firebase.");
-        return;
-      }
-
-      if (slotSnap.data().status === "booked") {
-        alert("Sorry, this slot is permanently closed.");
-        return;
-      }
-
-      // 2️⃣ Check if someone already booked it TODAY
-      const q = query(
-        collection(db, "bookings"),
-        where("date", "==", selectedDate),
-        where("slot_time", "==", selectedSlot.time)
-      );
-      const bookingSnap = await getDocs(q);
-
-      if (!bookingSnap.empty) {
-        alert("Sorry, this slot was just booked by someone else for this date!");
-        return;
-      }
-
-      // 3️⃣ Insert booking (Keep existing Database Connection)
-      await addDoc(collection(db, "bookings"), {
-        ...data, // This 'data' contains all the validated form fields
-        slot_id: selectedSlot.id,
-        slot_time: selectedSlot.time,
-        date: selectedDate,
-        created_at: new Date().toISOString()
-      });
-
-      // 4️⃣ Send Auto Email via EmailJS
       const emailPayload = {
         name: `${data.first_name} ${data.last_name}`,
         email: data.email,
