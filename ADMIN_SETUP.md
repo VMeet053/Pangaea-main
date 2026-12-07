@@ -10,7 +10,7 @@ Set these variables for the Vercel project and redeploy:
 - `ADMIN_LOGIN_PASSWORD`: a long, unique admin password.
 - `ADMIN_SESSION_SECRET`: a randomly generated secret with at least 32 characters. Generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
 - `MONGODB_URI`: the MongoDB connection string, including the database name.
-- `VITE_CLOUDINARY_CLOUD_NAME` and `VITE_CLOUDINARY_UPLOAD_PRESET`: needed for image uploads.
+- `VITE_CLOUDINARY_CLOUD_NAME` and `VITE_CLOUDINARY_UPLOAD_PRESET`: needed for image and PDF uploads.
 
 Never use `VITE_` on admin credentials, and never commit real environment values. Admin sessions expire after eight hours.
 
@@ -40,4 +40,4 @@ Public website content reads use `/api/site-content`; the admin uses protected `
 
 ## Cloudinary image uploads
 
-Create an unsigned upload preset restricted to image formats, with a 10 MB maximum file size and a `pangaea/site-content` folder. Configure the two `VITE_CLOUDINARY_*` variables in Vercel. The unsigned preset is public, so apply upload restrictions in Cloudinary.
+Create an unsigned upload preset restricted to image formats and PDF, with a 10 MB maximum file size and a `pangaea/site-content` folder. Configure the two `VITE_CLOUDINARY_*` variables in Vercel. Images upload using Cloudinary's `image` resource and PDFs use its `raw` resource. The unsigned preset is public, so restrict formats and file size in Cloudinary.

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Check, ChevronDown, FileImage, Globe2, LayoutDashboard, LogOut, Plus, Save, Search, ShieldCheck, Trash2, Upload } from "lucide-react";
 import { CMS_DEFAULTS, CMS_PAGES } from "./registry";
 import { mergeContent } from "./SiteContent";
-import { uploadImageToCloudinary } from "../utils/cloudinary";
+import { getMediaKind } from "./mediaFields";
+import { uploadMediaToCloudinary } from "../utils/cloudinary";
 import { requestJson } from "../utils/api";
 import "./admin.css";
 
@@ -29,13 +30,14 @@ function emptyLike(value) {
   return "";
 }
 
-function ContentField({ name, value, path, onChange, onRemove, depth = 0, uid, nodeId, demoMode = false }) {
+function ContentField({ name, value, path, onChange, onRemove, onUploadCountChange, depth = 0, uid, nodeId, demoMode = false }) {
   const [expanded, setExpanded] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const label = prettyLabel(name);
   const isArray = Array.isArray(value);
   const isObject = value && typeof value === "object" && !isArray;
   const update = (next) => onChange(path, next);
-  const imageField = typeof value === "string" && /(image|logo|photo|banner|hero|icon|avatar)/i.test(name);
+  const mediaKind = getMediaKind(name, value);
 
   if (isObject || isArray) {
     return (
@@ -50,10 +52,10 @@ function ContentField({ name, value, path, onChange, onRemove, depth = 0, uid, n
           <div className="cms-node-children">
             {isArray ? value.map((item, index) => (
               <ArrayItem key={`${nodeId}-${index}`} index={index} onRemove={() => update(value.filter((_, itemIndex) => itemIndex !== index))}>
-              <ContentField name={item?.title || item?.name || (typeof item === "string" && /(logo|image|photo|banner|icon)/i.test(name) ? `${label} image ${index + 1}` : `Item ${index + 1}`)} value={item} path={[...path, index]} onChange={onChange} depth={depth + 1} uid={uid} nodeId={`${nodeId}-${index}`} demoMode={demoMode} />
+              <ContentField name={item?.title || item?.name || (typeof item === "string" && getMediaKind(name, item) ? `${label} ${index + 1}` : `Item ${index + 1}`)} value={item} path={[...path, index]} onChange={onChange} onUploadCountChange={onUploadCountChange} depth={depth + 1} uid={uid} nodeId={`${nodeId}-${index}`} demoMode={demoMode} />
               </ArrayItem>
             )) : Object.entries(value).map(([key, child]) => (
-              <ContentField key={`${nodeId}-${key}`} name={key} value={child} path={[...path, key]} onChange={onChange} depth={depth + 1} uid={uid} nodeId={`${nodeId}-${key}`} demoMode={demoMode} />
+              <ContentField key={`${nodeId}-${key}`} name={key} value={child} path={[...path, key]} onChange={onChange} onUploadCountChange={onUploadCountChange} depth={depth + 1} uid={uid} nodeId={`${nodeId}-${key}`} demoMode={demoMode} />
             ))}
             {isArray && value.length === 0 && <p className="cms-empty-array">No items yet. Use “Add item” to start this list.</p>}
           </div>
@@ -72,29 +74,37 @@ function ContentField({ name, value, path, onChange, onRemove, depth = 0, uid, n
 
   const multiline = String(value).length > 125 || String(value).includes("\n") || /(description|overview|answer|desc|body|content|copyright)/i.test(name);
   return (
-    <label className={`cms-field ${imageField ? "cms-image-field" : ""}`}>
-      <span>{label}</span>
-      {multiline ? <textarea rows={Math.min(7, Math.max(3, String(value).split("\n").length + 1))} value={value ?? ""} placeholder={name === "body" ? "Add replacement page copy here. The current article or policy stays visible until this field is published." : ""} onChange={(event) => update(event.target.value)} /> : <input type="text" value={value ?? ""} onChange={(event) => update(event.target.value)} />}
-      {imageField && (
+    <div className={`cms-field ${mediaKind ? "cms-media-field" : ""}`}>
+      <label htmlFor={`${nodeId}-input`}>{label}</label>
+      {multiline ? <textarea id={`${nodeId}-input`} rows={Math.min(7, Math.max(3, String(value).split("\n").length + 1))} value={value ?? ""} placeholder={name === "body" ? "Add replacement page copy here. The current article or policy stays visible until this field is published." : ""} onChange={(event) => update(event.target.value)} /> : <input id={`${nodeId}-input`} type="text" value={value ?? ""} onChange={(event) => update(event.target.value)} />}
+      {mediaKind && (
         <div className="cms-image-tools">
-          {value && <img src={value} alt="Current content" onError={(event) => { event.currentTarget.style.display = "none"; }} />}
-          <span>Paste an image URL or upload an image to Cloudinary. Existing public asset paths work too.</span>
-          {!demoMode && <label className="cms-upload-button"><Upload size={15} /> Upload image<input type="file" accept="image/*" onChange={async (event) => {
+          {value && mediaKind === "image" && <img src={value} alt={`${label} preview`} onError={(event) => { event.currentTarget.style.display = "none"; }} />}
+          {value && value !== "#" && mediaKind === "pdf" && <a className="cms-file-link" href={value} target="_blank" rel="noreferrer">View current PDF</a>}
+          <span>{mediaKind === "pdf" ? "Paste a PDF URL or upload a PDF." : "Paste an image URL or upload an image. Existing public asset paths work too."}</span>
+          {!demoMode && <label className={`cms-upload-button ${uploading ? "is-uploading" : ""}`}>
+            <Upload size={15} /> {uploading ? "Uploading…" : `Upload ${mediaKind === "pdf" ? "PDF" : "image"}`}
+            <input type="file" accept={mediaKind === "pdf" ? "application/pdf,.pdf" : "image/*"} disabled={uploading} onChange={async (event) => {
             const file = event.target.files?.[0];
             if (!file) return;
+            setUploading(true);
+            onUploadCountChange(1);
             try {
-              update(await uploadImageToCloudinary(file));
+              update(await uploadMediaToCloudinary(file, mediaKind));
             } catch (error) {
-              window.alert(`Image upload failed: ${error.message}`);
+              window.alert(`Upload failed: ${error.message}`);
             } finally {
+              setUploading(false);
+              onUploadCountChange(-1);
               event.target.value = "";
             }
           }} /></label>}
-          {demoMode && <span>Image uploads are unavailable in local demo mode.</span>}
+          {value && <button className="cms-clear-media" type="button" onClick={() => update("")}>Remove file link</button>}
+          {demoMode && <span>Uploads are unavailable in local demo mode.</span>}
         </div>
       )}
       {onRemove && <button className="cms-remove-field" type="button" title="Remove item" onClick={onRemove}><Trash2 size={15} /></button>}
-    </label>
+    </div>
   );
 }
 
@@ -120,6 +130,7 @@ export default function AdminPanel() {
   const [selectedId, setSelectedId] = useState(CMS_PAGES[0].id);
   const [draft, setDraft] = useState(() => copyDefaults(CMS_PAGES[0].id));
   const [saving, setSaving] = useState(false);
+  const [activeUploads, setActiveUploads] = useState(0);
   const [loading, setLoading] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [notice, setNotice] = useState("");
@@ -138,12 +149,15 @@ export default function AdminPanel() {
         if (!active) return;
         setUser(null);
         setAdminStatus("signed-out");
-        if (error.status !== 401) setAuthError(error.message);
+        if (error.status !== 401 && !localDemoAvailable) setAuthError(error.message);
       });
     return () => { active = false; };
   }, [demoMode]);
 
   const selectedPage = CMS_PAGES.find((page) => page.id === selectedId) || CMS_PAGES[0];
+  const onUploadCountChange = useCallback((change) => {
+    setActiveUploads((current) => Math.max(0, current + change));
+  }, []);
   const groupedPages = useMemo(() => CMS_PAGES.reduce((groups, page) => {
     if (!page.label.toLowerCase().includes(search.toLowerCase())) return groups;
     groups[page.group] = [...(groups[page.group] || []), page];
@@ -299,22 +313,30 @@ export default function AdminPanel() {
       </aside>
 
       <main className="admin-main">
-        <header className="admin-topbar"><div className="admin-toolbar-path"><span className="admin-breadcrumb">Website content</span><span className="admin-breadcrumb-separator">/</span><span>{selectedPage.label}</span></div><div className="admin-toolbar-actions"><a href={selectedPage.route} target="_blank" rel="noreferrer">Preview page <ArrowUpRight size={15} /></a><button className="admin-primary-button admin-save-button" onClick={save} disabled={saving || loading || !dirty}><Save size={17} />{saving ? "Publishing…" : demoMode ? "Save session" : "Publish changes"}</button></div></header>
+        <header className="admin-topbar"><div className="admin-toolbar-path"><span className="admin-breadcrumb">Website content</span><span className="admin-breadcrumb-separator">/</span><span>{selectedPage.label}</span></div><div className="admin-toolbar-actions"><a href={selectedPage.route} target="_blank" rel="noreferrer">Preview page <ArrowUpRight size={15} /></a><button className="admin-primary-button admin-save-button" onClick={save} disabled={saving || loading || activeUploads > 0 || !dirty}><Save size={17} />{saving ? "Publishing…" : demoMode ? "Save session" : "Publish changes"}</button></div></header>
         <div className="admin-editor-wrap">
           <div className="admin-page-title-row">
-            <div><p className="admin-kicker">{selectedPage.group}</p><h1>{selectedPage.label}</h1><p>Edit text, images, links, and structured lists used on this page.</p></div>
+            <div><p className="admin-kicker">{selectedPage.group}</p><h1>{selectedPage.label}</h1><p>Open a section to edit its text, images, links, and lists. Upload files beside image/PDF fields, then publish.</p></div>
           </div>
+          <aside className="admin-editor-help">
+            <strong>Quick guide</strong>
+            <ol>
+              <li>Open a section below, such as Header, Hero, or Footer.</li>
+              <li>Edit its fields; use <b>Upload image</b> or <b>Upload PDF</b> beside media fields. List items can be added or deleted.</li>
+              <li>Use <b>Preview page</b> to check your work, then select <b>Publish changes</b>.</li>
+            </ol>
+          </aside>
           {notice && <div className={`admin-notice ${notice.startsWith("Could not") ? "error" : ""}`}>{notice.startsWith("Changes published") ? <Check size={17} /> : <FileImage size={17} />}{notice}</div>}
           {loading ? <div className="admin-content-loading"><div className="admin-spinner" />Loading saved content…</div> : (
             <div className="admin-content-card">
               <div className="admin-content-card-head"><div><Globe2 size={18} /><span>Page content</span></div><span role="status">{dirty ? "Unsaved edits" : demoMode ? "Local demo" : "Saved version"}</span></div>
               <div className="admin-content-tree">
-                {Object.entries(draft).map(([key, value]) => <ContentField key={`${selectedId}-${key}`} name={key} value={value} path={[key]} onChange={(path, next) => { setDraft((current) => writePath(current, path, next)); setDirty(true); }} depth={0} uid={user.uid} nodeId={`${selectedId}-${key}`} demoMode={demoMode} />)}
+                  {Object.entries(draft).map(([key, value]) => <ContentField key={`${selectedId}-${key}`} name={key} value={value} path={[key]} onChange={(path, next) => { setDraft((current) => writePath(current, path, next)); setDirty(true); }} onUploadCountChange={onUploadCountChange} depth={0} uid={user.uid} nodeId={`${selectedId}-${key}`} demoMode={demoMode} />)}
                 {!Object.keys(draft).length && <p className="cms-empty-array">This page has no editable fields yet.</p>}
               </div>
             </div>
           )}
-          <p className="admin-editor-footnote">{demoMode ? "Local demo mode: content starts from local defaults. Edits stay in this session and are not published." : "Image uploads use the configured Cloudinary upload preset. Changes go live after you publish."}</p>
+          <p className="admin-editor-footnote">{demoMode ? "Local demo mode: content starts from local defaults. Edits stay in this session and are not published." : "Image and PDF uploads use Cloudinary. Publish changes to update the live website."}</p>
         </div>
       </main>
     </div>
