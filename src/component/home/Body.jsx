@@ -13,7 +13,7 @@ import "../freecounselling/FreeCounselling.css";
 import "./AgencyHome.css";
 import "./HomeMotion.css";
 
-const slides = [
+const defaultSlides = [
   { country: "Australia", image: "Australia.jpg", title: "Study abroad and student visa guidance", description: "Plan your course, university application and student visa documents with Pangaea Pathways." },
   { country: "Canada", image: "Canada.jpg", title: "Find the right university for you", description: "Compare courses, destinations and intakes with a study abroad counsellor." },
   { country: "United Kingdom", image: "UK.jpg", title: "Prepare for your student visa application", description: "Talk through the application process and the documents you need to prepare." },
@@ -39,7 +39,10 @@ const sampleReviews = [
 export default function Body() {
   const [active, setActive] = useState(0);
   const [activeQuestion, setActiveQuestion] = useState(null);
-  const { studentReviews } = useSiteContent("home");
+  const { hero, studentReviews } = useSiteContent("home");
+  const slides = hero?.slides?.length
+    ? hero.slides.map((slide, index) => ({ ...slide, country: slide.country || "Slide " + (index + 1) }))
+    : defaultSlides;
   const hasPublishedReviews = studentReviews.items.length > 0;
   const reviews = hasPublishedReviews ? studentReviews.items : sampleReviews;
   const [centerReview, setCenterReview] = useState(0);
@@ -121,7 +124,7 @@ export default function Body() {
   }, [reviews.length, centerReview]);
   const { phones } = useSiteContent("contact");
   const phone = phones.split("\n")[0].trim();
-  const slide = slides[active];
+  const slide = slides[active] ?? slides[0];
 
   function changeSlide(direction) {
     setActive((index) => (index + direction + slides.length) % slides.length);
@@ -138,7 +141,7 @@ export default function Body() {
         ))}
       </div>
       <section className="agency-hero" aria-label="Study abroad highlights">
-        <img key={slide.image} className="agency-cover" src={`/assets/Img/${slide.image}`} alt="" fetchPriority="high" />
+        <img key={slide.image} className="agency-cover" src={slide.image?.includes("/") ? slide.image : `/assets/Img/${slide.image}`} alt="" fetchPriority="high" />
         <div className="agency-inner agency-banner-copy" key={active} aria-live="polite">
           <h1>{slide.title}</h1>
           <p>{slide.description}</p>
@@ -146,7 +149,7 @@ export default function Body() {
         </div>
         <div className="agency-hero-destinations" role="group" aria-label="Choose a destination highlight">
           {slides.map(({ country }, index) => (
-            <button key={country} type="button" aria-pressed={active === index} onClick={() => setActive(index)}>
+            <button key={index} type="button" aria-pressed={active === index} onClick={() => setActive(index)}>
               {country}
             </button>
           ))}
