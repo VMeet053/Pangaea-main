@@ -208,6 +208,28 @@
 
 .agency-home.home-motion { clip-path: inset(0); }
 
+@supports (overflow: clip) and selector(:has(.home-globe-layer)) {
+  :is(body, #root):has(.home-globe-layer) { overflow-x: clip; }
+
+  .home-globe-layer {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .home-centered-globe {
+    display: block;
+    position: sticky;
+    z-index: auto;
+    top: 52vh;
+    top: 52dvh;
+    left: auto;
+    margin-inline: auto;
+    transform: translateY(-50%);
+  }
+}
+
 
 .agency-home .agency-hero::before { content: none; }
 .agency-home .agency-hero::after {

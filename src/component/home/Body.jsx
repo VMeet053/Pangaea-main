@@ -132,7 +132,9 @@ export default function Body() {
 
   return (
     <main ref={home} className="agency-home home-motion">
-      <BackgroundGlobe />
+      <div className="home-globe-layer" aria-hidden="true">
+        <BackgroundGlobe />
+      </div>
       <div className="home-icon-scatter" aria-hidden="true">
         {[Notebook, BookOpen, GraduationCap, Plane, Globe2, Luggage, Backpack, Landmark, MapPin, Compass, Ticket, BookMarked].map((Icon, index) => (
           <span className={`home-study-icon home-study-icon-${index + 1}`} key={index}>
