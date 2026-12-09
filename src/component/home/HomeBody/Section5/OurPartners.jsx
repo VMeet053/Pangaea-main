@@ -13,9 +13,10 @@ const OurPartners = () => {
   const navigate = useNavigate();
   const { partners } = useSiteContent("home");
 
-  const logos = [...partners.logos, ...partners.logos];
-  const canLoop = logos.length > 5;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const logoCount = partners.logos.length;
+  const canLoop = logoCount > 1;
+  const copies = canLoop ? Math.max(2, Math.ceil(6 / logoCount)) : 1;
+  const logos = Array.from({ length: copies }, () => partners.logos).flat();
 
   return (
     <section className="partners">
@@ -30,11 +31,12 @@ const OurPartners = () => {
 
       <div className="partners-card">
         <Swiper
+          key={logoCount}
           slidesPerView={2}
           spaceBetween={20}
           loop={canLoop}
-          speed={reducedMotion ? 0 : 3200}
-          autoplay={canLoop && !reducedMotion ? {
+          speed={3200}
+          autoplay={canLoop ? {
             delay: 0,
             disableOnInteraction: false,
             pauseOnMouseEnter: true,
