@@ -1,3 +1,4 @@
+import { formatUniversityCountry, formatUniversityFees } from "../../universityCardDetails";
 import React from "react";
 import "./AuSection1.css";
 import { useSiteContent } from "../../../../cms/SiteContent";
@@ -101,11 +102,11 @@ const AuSection1 = () => {
                 <img src={uni.images} alt={uni.name} className="uni-card-img" />
                 <div className="uni-card-body">
                   <h3>{uni.name}</h3>
-                  <p>{uni.country}</p>
+                  <p>{formatUniversityCountry(uni.country)}</p>
 
                   <div className="uni-meta">
                     <span>🎓 {uni.type}</span>
-                    <span>💰 {uni.approxFees}</span>
+                    <span>💰 {formatUniversityFees(uni.approxFees)}</span>
                     <span>🗼 {uni.city}</span>
 
                     {/* <span>🏆 Rank #{uni.ranking}</span> */}

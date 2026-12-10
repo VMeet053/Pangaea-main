@@ -1,3 +1,4 @@
+import { formatUniversityCountry, formatUniversityFees } from "../../universityCardDetails";
 import React from "react";
 import "./CaSection1.css";
 import { useSiteContent } from "../../../../cms/SiteContent";
@@ -107,13 +108,13 @@ const CaSection1 = () => {
                 />
                 <div className="uni-card-body">
                   <h3>{uni.name}</h3>
-                  <p>{uni.country}</p>
+                  <p>{formatUniversityCountry(uni.country)}</p>
 
                   <div className="uni-meta">
                     <span>
                       🎓 {Array.isArray(uni.type_of_course) ? uni.type_of_course.join(", ") : uni.type_of_course}
                     </span>
-                    <span>💰 {uni.fees_approx}</span>
+                    <span>💰 {formatUniversityFees(uni.fees_approx)}</span>
                     <span>🗼 {uni.city}</span>
 
                     {/* <span>🏆 Rank #{uni.ranking}</span> */}
