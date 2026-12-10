@@ -252,6 +252,8 @@ button:hover {
   font-size: 14px;
 }
 
+.home-consultation .slot-date-field > span { margin-bottom: 0; }
+
 .home-consultation .slot-fields .date-picker-input {
   width: 100%;
   min-width: 0;
