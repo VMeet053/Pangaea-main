@@ -30,7 +30,7 @@ export async function sendBookingNotification(bookingId, booking) {
       },
       body: JSON.stringify({
         from,
-        to: ["admin@Pangeapathways.co"],
+        to: ["admin@pangaeapathways.com"],
         reply_to: booking.email,
         subject: booking.preferred_time ? "New counselling request" : "New counselling booking",
         text,
