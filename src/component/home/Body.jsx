@@ -52,7 +52,7 @@ export default function Body() {
       }
     }, 6000);
     return () => window.clearInterval(timer);
-  }, [slideCount]);
+  }, [active, slideCount]);
 
   const hasPublishedReviews = studentReviews.items.length > 0;
   const reviews = hasPublishedReviews ? studentReviews.items : sampleReviews;
@@ -137,6 +137,10 @@ export default function Body() {
   const phone = phones.split("\n")[0].trim();
   const slide = slides[active % slideCount];
 
+  function changeSlide(direction) {
+    setActive((index) => (index + direction + slideCount) % slideCount);
+  }
+
   return (
     <main ref={home} className="agency-home home-motion">
       <div className="home-globe-layer" aria-hidden="true">
@@ -156,6 +160,12 @@ export default function Body() {
           <p key={slide.path + "-description"}>{slide.description}</p>
           <a className="agency-primary" href="#free-counselling">Book a free consultation <ArrowRight size={18} /></a>
         </div>
+        {slideCount > 1 && (
+          <div className="agency-slide-controls" role="group" aria-label="Banner navigation">
+            <button type="button" aria-label="Previous slide" onClick={() => changeSlide(-1)}><ChevronLeft size={21} aria-hidden="true" /></button>
+            <button type="button" aria-label="Next slide" onClick={() => changeSlide(1)}><ChevronRight size={21} aria-hidden="true" /></button>
+          </div>
+        )}
       </section>
 
       <section id="about-pangaea" className="agency-inner agency-overview">

@@ -20,6 +20,29 @@
 .agency-banner-copy h1 { margin: 0; color: inherit; font-size: clamp(37px, 6vw, 79px); font-weight: 730; line-height: 1.07; letter-spacing: -.043em; text-wrap: balance; }
 .agency-banner-copy p { max-width: 590px; margin: 20px auto 25px; color: #ecf3ff; line-height: 1.6; }
 .agency-primary { display: inline-flex; align-items: center; gap: 12px; padding: 14px 19px; border-radius: 6px; background: #e5bf75; color: #10233e; font-weight: 650; text-decoration: none; }
+.agency-slide-controls {
+  position: absolute;
+  inset-inline-end: max(24px, calc((100% - var(--home-content-width, 1280px)) / 2));
+  bottom: 22px;
+  display: flex;
+  gap: 9px;
+}
+.agency-slide-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  color: #fff;
+  background: #102952e6;
+  cursor: pointer;
+}
+.agency-slide-controls button:hover { background: #284b79; }
+@media (max-width: 760px) {
+  .agency-slide-controls { inset-inline: 0; justify-content: center; }
+}
 .agency-home :is(a, button):focus-visible { outline: 3px solid #a97818; outline-offset: 4px; }
 .agency-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(25px, 7vw, 100px); padding-block: clamp(38px, 6vw, 76px); }
 .agency-home :is(.agency-overview, .agency-services, .agency-booking-title) h2 { margin: 0 0 17px; font-size: clamp(25px, 3vw, 37px); font-weight: 680; letter-spacing: -.025em; }
