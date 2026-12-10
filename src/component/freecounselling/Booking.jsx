@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
@@ -25,18 +25,21 @@ function BookingForm({ selectedSlot, selectedDate, insideModal = false }) {
   const pageContent = useSiteContent(pathname === "/free-counselling" ? "free-counselling" : "home");
   const copy = pathname === "/free-counselling" ? pageContent : pageContent.freeCounselling;
   const formCopy = copy.form;
+  const [feedback, setFeedback] = useState(null);
   // 2. Initialize Hook Form
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: yupResolver(schema),
   });
 
   const onSubmit = async (data) => {
+    setFeedback(null);
     if (!selectedSlot) {
-      alert("Please select a time slot first");
+      setFeedback({ error: true, message: "Please select a consultation time first." });
       return;
     }
 
@@ -46,19 +49,19 @@ function BookingForm({ selectedSlot, selectedDate, insideModal = false }) {
         body: JSON.stringify({ booking: data, selectedSlot, date: selectedDate }),
       });
 
-      alert(result.requested
-        ? "Consultation request received. Our team will confirm your preferred time."
-        : "Booking confirmed.");
-      window.location.reload();
+      reset();
+      setFeedback({ message: result.requested
+        ? "Thank you! We received your request and will confirm your preferred time."
+        : "Thank you! Your counselling booking is confirmed." });
     } catch (error) {
-      alert(error instanceof TypeError
+      setFeedback({ error: true, message: error instanceof TypeError
         ? "We could not reach the booking server. Please check your connection before submitting again."
-        : error.message);
+        : error.message });
     }
   };
 
   const formContent = (
-    <form className="counselling-form" onSubmit={handleSubmit(onSubmit)}>
+    <form className="counselling-form" onSubmit={handleSubmit(onSubmit, () => setFeedback(null))}>
       <div className="form-row">
         <div>
           <label>{formCopy.firstNameLabel}</label>
@@ -139,7 +142,12 @@ function BookingForm({ selectedSlot, selectedDate, insideModal = false }) {
         </div>
       </div>
 
-      <button type="submit" disabled={isSubmitting}>{formCopy.submitLabel}</button>
+      <button type="submit" disabled={isSubmitting}>{isSubmitting ? "Submitting…" : formCopy.submitLabel}</button>
+      {feedback && (
+        <div className={feedback.error ? "booking-feedback booking-feedback-error" : "booking-feedback"} role={feedback.error ? "alert" : "status"}>
+          {feedback.message}
+        </div>
+      )}
     </form>
   );
 
