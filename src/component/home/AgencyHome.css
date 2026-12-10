@@ -402,48 +402,9 @@ body:has(.agency-home):not(:has(.dark)) .outer-header .navbar { background: #102
 .agency-hero-destinations button { border-radius: 6px; padding: 8px 11px; color: #ecf4ff; background: transparent; font-size: 13px; cursor: pointer; }
 .agency-hero-destinations button:hover { background: #ffffff22; }
 .agency-hero-destinations button[aria-pressed="true"] { color: #102952; background: #e7effc; font-weight: 650; }
-.agency-hero-navigation { display: contents; }
-.agency-mobile-destination { display: none; }
-
 @media (max-width: 760px) {
-  .agency-home .agency-hero { padding-bottom: 132px; }
-  .agency-hero-destinations { display: none; }
-  .agency-hero-navigation {
-    position: absolute;
-    inset-inline: 16px;
-    bottom: 78px;
-    margin-inline: auto;
-    width: min(360px, calc(100% - 32px));
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 8px;
-    padding: 5px;
-    border: 1px solid #ffffff52;
-    border-radius: 12px;
-    background: #0c2346f2;
-  }
-  .agency-mobile-destination { position: relative; display: block; min-width: 0; }
-  .agency-mobile-destination select {
-    display: block;
-    width: 100%;
-    min-height: 44px;
-    appearance: none;
-    padding: 8px 32px 8px 11px;
-    border: 0;
-    border-radius: 7px;
-    color: #fff;
-    background: #ffffff15;
-    font: inherit;
-    font-size: 16px;
-    font-weight: 600;
-  }
-  .agency-mobile-destination select:focus-visible { outline: 2px solid #adccf5; outline-offset: -2px; }
-  .agency-mobile-destination option { color: #102952; background: #fff; }
-  .agency-mobile-destination svg { position: absolute; inset-inline-end: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #fff; }
-  .agency-home .agency-hero-navigation .agency-slide-controls { position: static; gap: 5px; box-shadow: none; }
-  .agency-hero-navigation .agency-slide-controls button { border: 0; border-radius: 7px; background: transparent; }
-  .agency-hero-navigation .agency-slide-controls button:hover { background: #ffffff20; }
+  .agency-home .agency-hero { padding-bottom: 100px; }
+  .agency-hero-destinations, .agency-slide-controls { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .agency-cover { animation: agency-cover-in 580ms ease-out; }

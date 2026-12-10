@@ -3,7 +3,7 @@ import TrendingCourses from "../TrendingCourses/TrendingCourses";
 import DreamDestination from "./HomeBody/Section6/DreamDestination";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, FileCheck2, GraduationCap, Headphones, BookOpen, Globe2, Luggage, Plane, Notebook, Backpack, Landmark, MapPin, Compass, Ticket, BookMarked } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, FileCheck2, GraduationCap, Headphones, BookOpen, Globe2, Luggage, Plane, Notebook, Backpack, Landmark, MapPin, Compass, Ticket, BookMarked } from "lucide-react";
 import { useSiteContent } from "../../cms/SiteContent";
 import { CMS_DEFAULTS } from "../../cms/registry";
 import OurPartners from "./HomeBody/Section5/OurPartners";
@@ -42,6 +42,19 @@ export default function Body() {
     name,
     path,
   }));
+  const slideCount = slides.length;
+
+  useEffect(() => {
+    if (slideCount < 2) return;
+    const autoplay = window.matchMedia("(max-width: 760px) and (prefers-reduced-motion: no-preference)");
+    const timer = window.setInterval(() => {
+      if (autoplay.matches && !document.hidden) {
+        setActive((index) => (index + 1) % slideCount);
+      }
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [slideCount]);
+
   const hasPublishedReviews = studentReviews.items.length > 0;
   const reviews = hasPublishedReviews ? studentReviews.items : sampleReviews;
   const [centerReview, setCenterReview] = useState(0);
@@ -144,29 +157,21 @@ export default function Body() {
       </div>
       <section className="agency-hero" aria-label="Study abroad highlights">
         <img key={slide.image} className="agency-cover" src={slide.image?.includes("/") ? slide.image : `/assets/Img/${slide.image}`} alt="" fetchPriority="high" />
-        <div className="agency-inner agency-banner-copy" key={slide.path} aria-live="polite">
+        <div className="agency-inner agency-banner-copy" key={slide.path}>
           <h1>{slide.title}</h1>
           <p>{slide.description}</p>
           <a className="agency-primary" href="#free-counselling">Book a free consultation <ArrowRight size={18} /></a>
         </div>
-        <div className="agency-hero-navigation">
-          <div className="agency-hero-destinations" role="group" aria-label="Choose a destination highlight">
-            {slides.map(({ name, path }, index) => (
-              <button key={path} type="button" aria-pressed={activeIndex === index} onClick={() => setActive(index)}>
-                {name}
-              </button>
-            ))}
-          </div>
-          <div className="agency-mobile-destination">
-            <select aria-label="Choose a destination highlight" value={activeIndex} onChange={(event) => setActive(Number(event.target.value))}>
-              {slides.map(({ name, path }, index) => <option key={path} value={index}>{name}</option>)}
-            </select>
-            <ChevronDown size={17} aria-hidden="true" />
-          </div>
-          <div className="agency-slide-controls">
-            <button type="button" aria-label="Previous slide" onClick={() => changeSlide(-1)}><ChevronLeft /></button>
-            <button type="button" aria-label="Next slide" onClick={() => changeSlide(1)}><ChevronRight /></button>
-          </div>
+        <div className="agency-hero-destinations" role="group" aria-label="Choose a destination highlight">
+          {slides.map(({ name, path }, index) => (
+            <button key={path} type="button" aria-pressed={activeIndex === index} onClick={() => setActive(index)}>
+              {name}
+            </button>
+          ))}
+        </div>
+        <div className="agency-slide-controls">
+          <button type="button" aria-label="Previous slide" onClick={() => changeSlide(-1)}><ChevronLeft /></button>
+          <button type="button" aria-label="Next slide" onClick={() => changeSlide(1)}><ChevronRight /></button>
         </div>
       </section>
 
