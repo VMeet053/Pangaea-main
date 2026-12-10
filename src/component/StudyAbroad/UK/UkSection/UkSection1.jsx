@@ -22,7 +22,7 @@ const UkSection1 = () => {
   return (
     <>
       {Country.map((country, index) => (
-        <DestinationIntro key={index} country={country} overviewLabel={labels.overview} bannerImage="/assets/Img/UK.jpg" />
+        <DestinationIntro key={index} country={country} overviewLabel={labels.overview} bannerImage={data.bannerImage} />
       ))}
       {Country.map((section, index) => {
         return (

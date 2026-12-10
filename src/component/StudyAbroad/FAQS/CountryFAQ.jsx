@@ -1,54 +1,54 @@
-import React, { useState } from "react";
-// import { countryFaqs } from "../data/countryFaqs";
-import countryFaqs from "../../../jsonFiles/FAQS/FAQS.json";
+import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import FaqSchema from "../US/FAQS/FaqSchema";
-import "./faq.css";
+import { useSiteContent } from "../../../cms/SiteContent";
 
-const CountryFAQ = ({ countryName }) => {
-  const [openId, setOpenId] = useState(null);
+export default function CountryFAQ({ pageId }) {
+  const id = useId();
+  const [openIndex, setOpenIndex] = useState(null);
+  const { data, labels } = useSiteContent(pageId);
+  const country = data.faqs;
+  if (!country?.faqs?.length) return null;
 
-  const selectedCountry = countryFaqs.find(
-    (item) => item.country.toLowerCase() === countryName.toLowerCase(),
-  );
-
-  if (!selectedCountry) return null;
-
-  const toggle = (id) => {
-    setOpenId(openId === id ? null : id);
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: country.faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
   };
 
   return (
-    <>
-      {/* ✅ SEO Schema */}
-      <FaqSchema faqs={selectedCountry.faqs} />
-
-      <section className="faq-section">
-        <div className="faq-container">
-          <h2 className="faq-title">
-            {countryName} – Frequently Asked Questions
-          </h2>
-
-          {selectedCountry.faqs.map((faq) => (
-            <div key={faq.id} className="faq-item">
-              <button className="faq-question1" onClick={() => toggle(faq.id)}>
-                {faq.question}
-                <span
-                  className={`faq-icon ${openId === faq.id ? "rotate" : ""}`}
+    <section className="destination-faq" aria-labelledby={id + "-title"}>
+      <script type="application/ld+json">{JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
+      <header className="destination-faq-heading">
+        <h2 id={id + "-title"}>{labels.faqHeading}</h2>
+        <p>{country.country}</p>
+      </header>
+      <div className="destination-faq-list">
+        {country.faqs.map((faq, index) => {
+          const open = openIndex === index;
+          const questionId = id + "-question-" + index;
+          const answerId = id + "-answer-" + index;
+          return (
+            <article className="destination-faq-item" key={index}>
+              <h3>
+                <button
+                  type="button" id={questionId} aria-expanded={open} aria-controls={answerId}
+                  onClick={() => setOpenIndex((current) => current === index ? null : index)}
                 >
-                  ▼
-                </span>
-              </button>
-
-              <div className={`faq-answer ${openId === faq.id ? "open" : ""}`}>
-                {faq.answer}
+                  {faq.question}
+                  <ChevronDown size={20} aria-hidden="true" />
+                </button>
+              </h3>
+              <div className="destination-faq-answer" id={answerId} aria-labelledby={questionId} hidden={!open}>
+                <p>{faq.answer}</p>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
-    </>
+            </article>
+          );
+        })}
+      </div>
+    </section>
   );
-};
-
-export default CountryFAQ;
+}

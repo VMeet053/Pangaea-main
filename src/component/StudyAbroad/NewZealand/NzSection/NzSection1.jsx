@@ -21,7 +21,7 @@ const NzSection1 = () => {
   return (
     <>
       {Country.map((country, index) => (
-        <DestinationIntro key={index} country={country} overviewLabel={labels.overview} bannerImage="/assets/Img/NewZealand/NewZealand.jpg" />
+        <DestinationIntro key={index} country={country} overviewLabel={labels.overview} bannerImage={data.bannerImage} />
       ))}
       {Country.map((section, index) => {
         return (

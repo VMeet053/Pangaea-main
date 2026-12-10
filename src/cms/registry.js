@@ -23,7 +23,7 @@ import universityLogos from "../jsonFiles/universityLogos.json";
 import trendingCourses from "../jsonFiles/TrendingCourses.json";
 import consultationQuestions from "../jsonFiles/consultationQuestions.json";
 
-const makeStudyPage = ({ country, universities, courses, courseData, key }) => ({
+const makeStudyPage = ({ country, universities, courses, courseData, key, bannerImage }) => ({
   labels: {
     overview: "Overview of",
     whyStudy: "Why Study in",
@@ -35,6 +35,7 @@ const makeStudyPage = ({ country, universities, courses, courseData, key }) => (
     tabs: { study: "Study & Eligibility", costs: "Fees & Scholarships", future: "Visa & Work" },
   },
   data: {
+    bannerImage,
     country,
     universities,
     courses,
@@ -172,12 +173,12 @@ export const CMS_DEFAULTS = {
     consultationQuestions,
     consultation: { title: "Free Expert Consultation", description: "Answer a few quick questions to get matched with the right expert", startLabel: "Start Consultation", thanksTitle: "Thank You!", thanksDescription: "We'll connect you with the right expert for:", bookLabel: "Book Free Consultation Now", closeLabel: "Close", backLabel: "Back" },
   },
-  "study-australia": makeStudyPage({ country: australiaCountry, universities: australiaUniversities, courses: australiaCourses, key: "australia" }),
-  "study-canada": makeStudyPage({ country: canadaCountry, universities: canadaUniversities, courses: canadaCourses, key: "canada" }),
-  "study-uk": makeStudyPage({ country: ukCountry, universities: ukUniversities, courses: ukCourses, key: "uk" }),
-  "study-new-zealand": makeStudyPage({ country: newZealandCountry, universities: newZealandUniversities, courses: newZealandCourses, key: "new zealand" }),
-  "study-europe": makeStudyPage({ country: europeCountry, universities: europeUniversities, courses: europeCourses, key: "europe" }),
-  "study-united-states": makeStudyPage({ country: usCountry, universities: usUniversities, courses: usCourses, key: "united states" }),
+  "study-australia": makeStudyPage({ bannerImage: "/assets/Img/AuCountry/Australia.jpg", country: australiaCountry, universities: australiaUniversities, courses: australiaCourses, key: "australia" }),
+  "study-canada": makeStudyPage({ bannerImage: "/assets/Img/canada/canadaCountry.jpg", country: canadaCountry, universities: canadaUniversities, courses: canadaCourses, key: "canada" }),
+  "study-uk": makeStudyPage({ bannerImage: "/assets/Img/UK.jpg", country: ukCountry, universities: ukUniversities, courses: ukCourses, key: "uk" }),
+  "study-new-zealand": makeStudyPage({ bannerImage: "/assets/Img/NewZealand/NewZealand.jpg", country: newZealandCountry, universities: newZealandUniversities, courses: newZealandCourses, key: "new zealand" }),
+  "study-europe": makeStudyPage({ bannerImage: "/assets/Img/Europe/Europe_hero.png", country: europeCountry, universities: europeUniversities, courses: europeCourses, key: "europe" }),
+  "study-united-states": makeStudyPage({ bannerImage: "/assets/Img/USA/USA_hero.jpg", country: usCountry, universities: usUniversities, courses: usCourses, key: "united states" }),
   "partnered-universities": {
     title: "Our Partnered Universities",
     heroTitle: "Pangaea represents over 200+ Universities across 6 Countries",

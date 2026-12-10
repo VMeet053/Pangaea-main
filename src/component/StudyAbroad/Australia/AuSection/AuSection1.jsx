@@ -19,7 +19,7 @@ const AuSection1 = () => {
   return (
     <>
       {AuCountry.map((country, index) => (
-        <DestinationIntro key={index} country={country} overviewLabel={labels.overview} bannerImage="/assets/Img/AuCountry/Australia.jpg" />
+        <DestinationIntro key={index} country={country} overviewLabel={labels.overview} bannerImage={data.bannerImage} />
       ))}
       {AuCountry.map((section, index) => {
         return (
