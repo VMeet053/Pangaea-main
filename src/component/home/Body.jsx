@@ -1,9 +1,10 @@
 import BackgroundGlobe from "./BackgroundGlobe";
+import StudyIconScatter from "./StudyIconScatter";
 import TrendingCourses from "../TrendingCourses/TrendingCourses";
 import DreamDestination from "./HomeBody/Section6/DreamDestination";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronLeft, ChevronRight, FileCheck2, GraduationCap, Headphones, BookOpen, Globe2, Luggage, Plane, Notebook, Backpack, Landmark, MapPin, Compass, Ticket, BookMarked } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, FileCheck2, GraduationCap, Headphones } from "lucide-react";
 import { useSiteContent } from "../../cms/SiteContent";
 import { CMS_DEFAULTS } from "../../cms/registry";
 import OurPartners from "./HomeBody/Section5/OurPartners";
@@ -146,13 +147,7 @@ export default function Body() {
       <div className="home-globe-layer" aria-hidden="true">
         <BackgroundGlobe />
       </div>
-      <div className="home-icon-scatter" aria-hidden="true">
-        {[Notebook, BookOpen, GraduationCap, Plane, Globe2, Luggage, Backpack, Landmark, MapPin, Compass, Ticket, BookMarked].map((Icon, index) => (
-          <span className={`home-study-icon home-study-icon-${index + 1}`} key={index}>
-            {index === 0 ? <img src="/assets/Img/study-passport.svg" alt="" /> : <Icon strokeWidth={1.8} />}
-          </span>
-        ))}
-      </div>
+      <StudyIconScatter />
       <section className="agency-hero" aria-label="Study abroad highlights">
         <img key={slide.image} className="agency-cover" src={slide.image?.includes("/") ? slide.image : `/assets/Img/${slide.image}`} alt="" fetchPriority="high" />
         <div className="agency-inner agency-banner-copy">

@@ -5,6 +5,7 @@ import Footer from "./Footer/Footer";
 
 import Body from "./component/home/Body";
 import BackgroundGlobe from "./component/home/BackgroundGlobe";
+import StudyIconScatter from "./component/home/StudyIconScatter";
 import PartneredUniversities from "./component/partnered-universities/PartneredUniversities";
 import Uk from "./component/StudyAbroad/UK/Uk";
 
@@ -72,6 +73,7 @@ function PublicLayout() {
               <BackgroundGlobe />
             </div>
           )}
+          {countryPage && <StudyIconScatter />}
           {path !== "/contact" && <nav className="public-breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link><span aria-hidden="true">/</span>
             <span aria-current="page">{pageLabels[path]}</span>

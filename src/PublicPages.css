@@ -100,6 +100,8 @@
   isolation: isolate;
 }
 
+.public-country .home-icon-scatter { z-index: -1; }
+
 .destination-intro {
   display: grid;
   gap: clamp(16px, 2.5vw, 28px);
