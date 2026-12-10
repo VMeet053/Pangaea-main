@@ -515,7 +515,7 @@
   background: var(--public-card);
 }
 .destination-faq-item h3 { margin: 0; }
-.destination-faq-item button {
+.public-country .destination-faq-item button {
   display: flex;
   width: 100%;
   min-height: 56px;
@@ -525,6 +525,7 @@
   padding: 14px 16px;
   border-radius: 12px;
   color: var(--public-ink);
+  background: var(--public-card);
   text-align: left;
   font-size: clamp(15px, 1.5vw, 17px);
   font-weight: 650;
@@ -532,14 +533,14 @@
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-.destination-faq-item button:hover { background: var(--public-surface); }
-.destination-faq-item button[aria-expanded="true"] {
+.public-country .destination-faq-item button:hover { background: var(--public-surface); }
+.public-country .destination-faq-item button[aria-expanded="true"] {
   border-radius: 11px 11px 0 0;
   color: #fff;
   background: #102952;
 }
-.destination-faq-item button svg { flex: 0 0 auto; }
-.destination-faq-item button[aria-expanded="true"] svg { rotate: 180deg; }
+.public-country .destination-faq-item button svg { flex: 0 0 auto; }
+.public-country .destination-faq-item button[aria-expanded="true"] svg { rotate: 180deg; }
 .destination-faq-answer { padding: 14px 16px 18px; }
 .destination-faq-answer p {
   margin: 0;
