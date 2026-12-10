@@ -162,9 +162,15 @@
   text-align: left;
   box-shadow: none;
 }
-.public-country :is(.Au-why-study-icon, .Ca-why-study-icon, .why-study-icon, .Nz-why-study-icon, .Eu-why-study-icon, .Us-why-study-icon) {
-  font-size: 36px;
-  line-height: 1.2;
+.public-country .why-study-topic-icon {
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--public-surface);
+  color: var(--public-ink);
 }
 .public-country :is(.Au-why-study-card, .Ca-why-study-card, .why-study-card, .Nz-why-study-card, .Eu-why-study-card, .Us-why-study-card) h3 {
   margin: 12px 0 8px;

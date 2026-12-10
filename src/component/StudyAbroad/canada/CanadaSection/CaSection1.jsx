@@ -1,3 +1,4 @@
+import WhyStudyIcon from "../../WhyStudyIcon";
 import { formatUniversityCountry, formatUniversityFees } from "../../universityCardDetails";
 import React from "react";
 import "./CaSection1.css";
@@ -61,7 +62,7 @@ const CaSection1 = () => {
                 <div className="Ca-why-study-cards">
                   {section.whyStudyInCanada.map((item) => (
                     <div className="Ca-why-study-card" key={item.id}>
-                      <div className="Ca-why-study-icon">{item.icon}</div>
+                      <WhyStudyIcon symbol={item.icon} />
                       <h3 className="Ca-why-study-card-h3">{item.title}</h3>
                       <p className="Ca-why-study-card-p">{item.description}</p>
                     </div>

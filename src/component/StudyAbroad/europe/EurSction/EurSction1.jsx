@@ -1,3 +1,4 @@
+import WhyStudyIcon from "../../WhyStudyIcon";
 import React from "react";
 import "./EurSection.css";
 import { useSiteContent } from "../../../../cms/SiteContent";
@@ -60,7 +61,7 @@ const EurSction1 = () => {
                 <div className="Eu-why-study-cards">
                   {section.whyStudyInEurope.map((item) => (
                     <div className="Eu-why-study-card" key={item.id}>
-                      <div className="Eu-why-study-icon">{item.icon}</div>
+                      <WhyStudyIcon symbol={item.icon} />
                       <h3 className="Eu-why-study-card-h3">{item.title}</h3>
                       <p className="Eu-why-study-card-p">{item.description}</p>
                     </div>
