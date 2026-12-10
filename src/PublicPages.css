@@ -33,12 +33,12 @@
 .public-breadcrumb [aria-current] { font-weight: 600; }
 
 .public-page :is(.contact-section, .pte-section, .blogs-section, .edwise-section, .course-page-wrapper,
-  .terms-container, .privacy-container, .study-info-section, .faq-section, .counselling-container) {
+  .terms-container, .privacy-container, .faq-section, .counselling-container) {
   padding: clamp(20px, 4vw, 44px) 0;
   background: transparent;
 }
 .public-page :is(.contact-container, .pte-container, .blogs-wrapper, .edwise-container, .course-container,
-  .study-info-inner, .faq-container, .course-header) {
+  .faq-container, .course-header) {
   width: var(--public-width);
   max-width: 1280px;
   margin-inline: auto;
@@ -66,7 +66,7 @@
 .public-page .about-us-page img,
 .public-page :is(.pte-image, .edwise-right img, .blog-hero img) { border-radius: 13px; }
 .public-page :is(.contact-form, .info-box, .pte-right, .blogs-sidebar, .blog-card, .course-list-item,
-  .study-info-card, .faq-item, .uni-card, .counselling-box, .about-us-page) {
+  .faq-item, .uni-card, .counselling-box, .about-us-page) {
   min-width: 0;
   border: 1px solid var(--public-border);
   border-radius: 14px;
@@ -196,8 +196,8 @@
     grid-auto-rows: auto;
   }
 }
-.public-country :is(.uni-swiper-section, .study-info-section, .faq-section) { width: var(--public-width); margin-inline: auto; }
-.public-country :is(.study-info-inner, .faq-container) { width: 100%; }
+.public-country :is(.uni-swiper-section, .faq-section) { width: var(--public-width); margin-inline: auto; }
+.public-country .faq-container { width: 100%; }
 .public-page[data-page="/free-counselling"] > .slot-selector-container {
   width: var(--public-width) !important;
   margin: 0 auto 20px;
@@ -230,12 +230,8 @@
   color: var(--public-ink);
 }
 .public-page .blog-card .blog-content h3,
-.public-page :is(.study-info-heading h2, .study-info-heading strong, .study-info-card h3, .uni-row span,
+.public-page :is(.uni-row span,
   .course-item-info h3, .filter-section h3, .blogs-sidebar h3) { color: var(--public-ink); }
-.public-page :is(.study-info-value, .study-info-list, .study-info-dl dd, .study-info-dl dt) { color: var(--public-muted); }
-.public-page .study-info-nested-item { background: var(--public-surface); color: var(--public-muted); }
-.public-page .study-info-tabs button { background: var(--public-card); color: var(--public-ink); border-color: var(--public-border); }
-.public-page .study-info-tabs button.active { background: var(--public-navy); color: #fff; }
 .public-page[data-page="/about-us"] .about-us-page { min-height: 400px; }
 .public-page .about-us-page img { width: 100%; max-height: 390px; object-fit: cover; }
 .public-page[data-page="/free-counselling"] .date-picker-input { background: #fff; color: #102952; color-scheme: light; }
