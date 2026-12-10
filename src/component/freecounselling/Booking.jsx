@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
@@ -25,6 +25,9 @@ function BookingForm({ selectedSlot, selectedDate, insideModal = false }) {
   const pageContent = useSiteContent(pathname === "/free-counselling" ? "free-counselling" : "home");
   const copy = pathname === "/free-counselling" ? pageContent : pageContent.freeCounselling;
   const formCopy = copy.form;
+  const yearId = useId();
+  const currentYear = new Date().getFullYear();
+  const years = Array.from({ length: 5 }, (_, index) => currentYear + index);
   const [feedback, setFeedback] = useState(null);
   // 2. Initialize Hook Form
   const {
@@ -34,6 +37,7 @@ function BookingForm({ selectedSlot, selectedDate, insideModal = false }) {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: yupResolver(schema),
+    defaultValues: { preferred_year: "" },
   });
 
   const onSubmit = async (data) => {
@@ -132,13 +136,18 @@ function BookingForm({ selectedSlot, selectedDate, insideModal = false }) {
         </div>
 
         <div>
-          <label>{formCopy.yearLabel}</label>
-          <input
+          <label htmlFor={yearId}>{formCopy.yearLabel}</label>
+          <select
             {...register("preferred_year")}
-            placeholder={formCopy.yearPlaceholder}
+            id={yearId}
+            aria-invalid={Boolean(errors.preferred_year)}
+            aria-describedby={errors.preferred_year ? yearId + "-error" : undefined}
             style={{ width: "100%", borderColor: errors.preferred_year ? "#e63946" : "" }}
-          />
-          {errors.preferred_year && <span className="error-msg">{errors.preferred_year.message}</span>}
+          >
+            <option value="" disabled>{formCopy.yearPlaceholder}</option>
+            {years.map((year) => <option key={year} value={year}>{year}</option>)}
+          </select>
+          {errors.preferred_year && <span className="error-msg" id={yearId + "-error"}>{errors.preferred_year.message}</span>}
         </div>
       </div>
 
