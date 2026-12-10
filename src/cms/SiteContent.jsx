@@ -19,8 +19,9 @@ export function mergeContent(base, override) {
 
 export function SiteContentProvider({ children }) {
   const { pathname } = useLocation();
-  const pageId = ROUTE_TO_CMS_PAGE[pathname];
-  const ids = useMemo(() => (pathname.startsWith("/admin") ? [] : ["site", pageId].filter(Boolean)), [pathname, pageId]);
+  const path = pathname.toLowerCase().replace(/\/$/, "") || "/";
+  const pageId = ROUTE_TO_CMS_PAGE[path];
+  const ids = useMemo(() => (path.startsWith("/admin") ? [] : [...new Set(["site", "contact", pageId].filter(Boolean))]), [path, pageId]);
   const [documents, setDocuments] = useState({});
   const [errors, setErrors] = useState({});
 

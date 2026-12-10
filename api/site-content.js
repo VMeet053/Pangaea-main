@@ -8,16 +8,16 @@ function contentWithoutMetadata(document) {
 
 export async function GET(request) {
   const ids = new URL(request.url).searchParams.get("ids")?.split(",") || [];
-  if (!ids.length || ids.length > 2 || ids.some((id) => !/^[a-z0-9-]+$/i.test(id))) {
-    return Response.json({ error: "One or two valid content IDs are required." }, { status: 400 });
+  if (!ids.length || ids.length > 3 || ids.some((id) => !/^[a-z0-9-]+$/i.test(id))) {
+    return Response.json({ error: "One to three valid content IDs are required." }, { status: 400 });
   }
 
   try {
     const database = await getDatabase();
-    const documents = {};
-    for (const id of ids) {
-      documents[id] = contentWithoutMetadata(await database.collection("siteContent").findOne({ _id: id }));
-    }
+    const collection = database.collection("siteContent");
+    const records = await collection.find({ _id: { $in: ids } }).toArray();
+    const documents = Object.fromEntries(ids.map((id) => [id, null]));
+    for (const record of records) documents[record._id] = contentWithoutMetadata(record);
     return Response.json({ documents }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("Public content read failed:", error);
