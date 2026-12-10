@@ -353,3 +353,83 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.public-country .destination-courses {
+  width: var(--public-width);
+  margin: clamp(24px, 5vw, 64px) auto;
+  padding: clamp(18px, 4vw, 44px);
+  border: 1px solid var(--public-border);
+  border-radius: 20px;
+  background: var(--public-card);
+}
+.destination-courses-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px 24px;
+  margin-bottom: clamp(20px, 3vw, 34px);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--public-border);
+}
+.destination-courses-header h2 {
+  margin: 0;
+  color: var(--public-ink);
+  font-size: clamp(26px, 3.3vw, 44px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+.destination-courses-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid var(--public-border);
+  border-radius: 8px;
+  color: var(--public-ink);
+  background: var(--public-surface);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.destination-courses-link:hover { border-color: currentColor; }
+.destination-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.destination-course-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--public-border);
+  border-radius: 12px;
+  background: var(--public-surface);
+}
+.destination-course-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.destination-course-card h3 {
+  margin: 0;
+  padding: clamp(12px, 2vw, 18px);
+  color: var(--public-ink);
+  font-size: clamp(15px, 1.6vw, 20px);
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .destination-courses-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .destination-courses-grid { grid-template-columns: minmax(0, 1fr); }
+}

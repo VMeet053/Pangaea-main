@@ -1,28 +1,6 @@
-import React from 'react'
-import { useSiteContent } from "../../../../../cms/SiteContent";
-import "../../../UK/UkSection/sections/Uk_Course/UKCourse.css"
-const NzCourse = () => {
-  const { data, labels } = useSiteContent("study-new-zealand");
-  const Course = data.courses;
-  return (
-    <>
-        <section className="trending">
-        <h2 className="popular-h1">
-          {labels.coursesHeading} {data.country[0]?.name}
-        </h2>
+import DestinationCourses from "../../../DestinationCourses";
+import "../../../UK/UkSection/sections/Uk_Course/UKCourse.css";
 
-        {/* Courses */}
-        <div className="course-grid">
-          {Course.map((course) => (
-            <div className="course-card" key={course.id}>
-              <img src={course.image} alt={course.title} />
-              <div className="course-title">{course.title}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-    </>
-  )
+export default function NzCourse() {
+  return <DestinationCourses pageId="study-new-zealand" />;
 }
-
-export default NzCourse;

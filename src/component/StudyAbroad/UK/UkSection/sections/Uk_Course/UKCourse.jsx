@@ -1,28 +1,6 @@
-import React from "react";
-import { useSiteContent } from "../../../../../../cms/SiteContent";
-import "./UKCourse.css"
-const UKCourse = () => {
-  const { data, labels } = useSiteContent("study-uk");
-  const UK_course = data.courses;
-  return (
-    <>
-      <section className="trending">
-        <h2 className="popular-h1">
-          {labels.coursesHeading} {data.country[0]?.name}
-        </h2>
+import DestinationCourses from "../../../../DestinationCourses";
+import "./UKCourse.css";
 
-        {/* Courses */}
-        <div className="course-grid">
-          {UK_course.map((course) => (
-            <div className="course-card" key={course.id}>
-              <img src={course.image} alt={course.title} />
-              <div className="course-title">{course.title}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-    </>
-  );
-};
-
-export default UKCourse;
+export default function UKCourse() {
+  return <DestinationCourses pageId="study-uk" />;
+}
