@@ -4,6 +4,7 @@ import Header from "./Header/Header";
 import Footer from "./Footer/Footer";
 
 import Body from "./component/home/Body";
+import BackgroundGlobe from "./component/home/BackgroundGlobe";
 import PartneredUniversities from "./component/partnered-universities/PartneredUniversities";
 import Uk from "./component/StudyAbroad/UK/Uk";
 
@@ -66,6 +67,11 @@ function PublicLayout() {
       <Header />
       {path === "/" ? <Outlet /> : (
         <div className={countryPage ? "public-page public-country" : "public-page"} data-page={path}>
+          {countryPage && (
+            <div className="home-globe-layer" aria-hidden="true">
+              <BackgroundGlobe />
+            </div>
+          )}
           {path !== "/contact" && <nav className="public-breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link><span aria-hidden="true">/</span>
             <span aria-current="page">{pageLabels[path]}</span>

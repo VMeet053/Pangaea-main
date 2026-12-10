@@ -95,6 +95,11 @@
 }
 .public-page :is(a, button, input, select, textarea):focus-visible { outline: 2px solid #6094d8; outline-offset: 2px; }
 
+.public-country {
+  position: relative;
+  isolation: isolate;
+}
+
 .destination-intro {
   display: grid;
   gap: clamp(16px, 2.5vw, 28px);
@@ -111,6 +116,7 @@
   border-radius: 20px;
   padding: clamp(24px, 5vw, 58px);
   background: #102952;
+  box-shadow: 0 18px 38px -22px #0b244f90;
 }
 .destination-banner img, .destination-banner::after {
   position: absolute;
@@ -142,12 +148,19 @@
   border: 1px solid var(--public-border);
   border-radius: 20px;
   background: var(--public-card);
+  background: color-mix(in srgb, var(--public-card) 84%, transparent);
+  box-shadow: 0 14px 36px -28px #1029528c;
 }
 .destination-overview-photo {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 12px;
+  box-shadow: 5px 6px 0 var(--public-border), 0 14px 22px -14px #10295273;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .destination-overview-photo { transition: transform 240ms ease; }
+  .destination-overview-photo:hover { transform: perspective(900px) rotateY(3deg) rotateX(2deg) translateY(-3px); }
 }
 .destination-overview-copy h2 {
   margin: 0 0 14px;
@@ -172,7 +185,7 @@
   .destination-overview-photo { aspect-ratio: 16 / 10; }
 }
 .public-country :is(.Au-why-study, .Ca-why-study, .uk-why-study, .Nz-why-study, .Eu-why-study, .Us-why-study) {
-  background: var(--public-card);
+  background: transparent;
   color: var(--public-ink);
 }
 .public-country :is(.Au-why-study, .Ca-why-study, .uk-why-study, .Nz-why-study, .Eu-why-study, .Us-why-study) {
