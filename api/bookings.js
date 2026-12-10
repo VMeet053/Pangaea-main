@@ -1,3 +1,4 @@
+import { hasAdminSession } from "../server/admin-auth.js";
 import { getDatabase } from "../server/mongodb.js";
 import { sendBookingNotification } from "../server/booking-notification.js";
 
@@ -14,6 +15,38 @@ function validFormData(data) {
     && FORM_FIELDS.every((field) => typeof data[field] === "string" && data[field].trim().length > 0 && data[field].length <= 300)
     && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)
     && /^\+\d{7,15}$/.test(data.phone);
+}
+
+export async function GET(request) {
+  const headers = { "Cache-Control": "private, no-store" };
+  try {
+    if (!hasAdminSession(request)) {
+      return Response.json({ error: "Sign in to the admin panel." }, { status: 401, headers });
+    }
+
+    const page = Number(new URL(request.url).searchParams.get("page") ?? 1);
+    if (!Number.isSafeInteger(page) || page < 1 || page > 1000000) {
+      return Response.json({ error: "Invalid bookings page." }, { status: 400, headers });
+    }
+
+    const pageSize = 25;
+    const database = await getDatabase();
+    const bookings = await database.collection("bookings")
+      .find({}, {
+        projection: Object.fromEntries([
+          ...FORM_FIELDS, "date", "preferred_time", "slot_time", "status", "created_at",
+        ].map((field) => [field, 1])),
+      })
+      .sort({ _id: -1 })
+      .skip((page - 1) * pageSize)
+      .limit(pageSize + 1)
+      .toArray();
+
+    return Response.json({ bookings: bookings.slice(0, pageSize), hasMore: bookings.length > pageSize }, { headers });
+  } catch (error) {
+    console.error("Admin bookings read failed:", error.name);
+    return Response.json({ error: "Could not load counselling requests." }, { status: 503, headers });
+  }
 }
 
 export async function POST(request) {

@@ -51,7 +51,9 @@ function BookingForm({ selectedSlot, selectedDate, insideModal = false }) {
         : "Booking confirmed.");
       window.location.reload();
     } catch (error) {
-      alert("Booking failed: " + error.message);
+      alert(error instanceof TypeError
+        ? "We could not reach the booking server. Please check your connection before submitting again."
+        : error.message);
     }
   };
 

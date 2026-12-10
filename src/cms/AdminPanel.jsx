@@ -5,8 +5,10 @@ import { mergeContent } from "./SiteContent";
 import { getMediaKind } from "./mediaFields";
 import { uploadMediaToCloudinary } from "../utils/cloudinary";
 import { requestJson } from "../utils/api";
+import AdminBookings from "./AdminBookings";
 import "./admin.css";
 
+const BOOKINGS_ID = "counselling-requests";
 const copyDefaults = (pageId) => structuredClone(CMS_DEFAULTS[pageId] || {});
 const LOCAL_DEMO_CREDENTIALS = {
   email: "local-admin@pangaea.test",
@@ -191,7 +193,7 @@ export default function AdminPanel() {
   }, [demoMode]);
 
   useEffect(() => {
-    if (adminStatus === "admin") loadPage(selectedId);
+    if (adminStatus === "admin" && selectedId !== BOOKINGS_ID) loadPage(selectedId);
   }, [adminStatus, loadPage, selectedId]);
 
   const handleSelectPage = (pageId) => {
@@ -281,6 +283,11 @@ export default function AdminPanel() {
     <div className="admin-app-shell">
       <aside className="admin-sidebar">
         <a href="/" className="admin-sidebar-brand"><img src="/assets/Logo/PP-2.png" alt="" /><span><strong>Pangaea Pathways</strong><small>Content admin</small></span></a>
+        {!demoMode && (
+          <div className="admin-nav-group">
+            <button type="button" className={selectedId === BOOKINGS_ID ? "active" : ""} aria-current={selectedId === BOOKINGS_ID ? "page" : undefined} disabled={saving || loading} onClick={() => handleSelectPage(BOOKINGS_ID)}>Counselling requests</button>
+          </div>
+        )}
         <div className="admin-nav-heading"><LayoutDashboard size={16} /> Pages</div>
         <label className="admin-search"><Search size={16} /><input aria-label="Find a page" placeholder="Find a page" value={search} onChange={(event) => setSearch(event.target.value)} /></label>
         <nav className="admin-page-nav" aria-label="Editable pages">
@@ -312,6 +319,7 @@ export default function AdminPanel() {
         }}><LogOut size={15} /> Sign out</button></div>
       </aside>
 
+      {selectedId === BOOKINGS_ID ? <AdminBookings onSessionExpired={() => { setUser(null); setAdminStatus("signed-out"); }} /> : (
       <main className="admin-main">
         <header className="admin-topbar"><div className="admin-toolbar-path"><span className="admin-breadcrumb">Website content</span><span className="admin-breadcrumb-separator">/</span><span>{selectedPage.label}</span></div><div className="admin-toolbar-actions"><a href={selectedPage.route} target="_blank" rel="noreferrer">Preview page <ArrowUpRight size={15} /></a><button className="admin-primary-button admin-save-button" onClick={save} disabled={saving || loading || activeUploads > 0 || !dirty}><Save size={17} />{saving ? "Publishing…" : demoMode ? "Save session" : "Publish changes"}</button></div></header>
         <div className="admin-editor-wrap">
@@ -339,6 +347,7 @@ export default function AdminPanel() {
           <p className="admin-editor-footnote">{demoMode ? "Local demo mode: content starts from local defaults. Edits stay in this session and are not published." : "Image and PDF uploads use Cloudinary. Publish changes to update the live website."}</p>
         </div>
       </main>
+      )}
     </div>
   );
 }
