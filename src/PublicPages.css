@@ -128,11 +128,67 @@
   background: var(--public-card);
   color: var(--public-ink);
 }
+.public-country :is(.Au-why-study, .Ca-why-study, .uk-why-study, .Nz-why-study, .Eu-why-study, .Us-why-study) {
+  padding: clamp(24px, 4vw, 56px) clamp(16px, 3vw, 40px);
+  max-width: none;
+}
+.public-country :is(.Au-why-study, .Ca-why-study, .uk-why-study, .Nz-why-study, .Eu-why-study, .Us-why-study) h1 {
+  margin: 0 0 clamp(24px, 3vw, 40px);
+  text-align: center;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+  color: var(--public-ink);
+}
+.public-country :is(.Au-why-study-cards, .Ca-why-study-cards, .why-study-cards, .Nz-why-study-cards, .Eu-why-study-cards, .Us-why-study-cards) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(14px, 2vw, 24px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+@media (min-width: 901px) {
+  .public-country :is(.Au-why-study-cards, .Ca-why-study-cards, .why-study-cards, .Nz-why-study-cards, .Eu-why-study-cards, .Us-why-study-cards):has(> :last-child:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .public-country :is(.Au-why-study-card, .Ca-why-study-card, .why-study-card, .Nz-why-study-card, .Eu-why-study-card, .Us-why-study-card) {
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 30px);
   border: 1px solid var(--public-border);
   border-radius: 12px;
   background: var(--public-card);
   color: var(--public-ink);
+  text-align: left;
+  box-shadow: none;
+}
+.public-country :is(.Au-why-study-icon, .Ca-why-study-icon, .why-study-icon, .Nz-why-study-icon, .Eu-why-study-icon, .Us-why-study-icon) {
+  font-size: 36px;
+  line-height: 1.2;
+}
+.public-country :is(.Au-why-study-card, .Ca-why-study-card, .why-study-card, .Nz-why-study-card, .Eu-why-study-card, .Us-why-study-card) h3 {
+  margin: 12px 0 8px;
+  color: var(--public-ink);
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.35;
+}
+.public-country :is(.Au-why-study-card, .Ca-why-study-card, .why-study-card, .Nz-why-study-card, .Eu-why-study-card, .Us-why-study-card) p {
+  margin: 0;
+  color: var(--public-muted);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .public-country :is(.Au-why-study-cards, .Ca-why-study-cards, .why-study-cards, .Nz-why-study-cards, .Eu-why-study-cards, .Us-why-study-cards) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .public-country :is(.Au-why-study-cards, .Ca-why-study-cards, .why-study-cards, .Nz-why-study-cards, .Eu-why-study-cards, .Us-why-study-cards) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
 }
 .public-country :is(.uni-swiper-section, .study-info-section, .faq-section) { width: var(--public-width); margin-inline: auto; }
 .public-country :is(.study-info-inner, .faq-container) { width: 100%; }
