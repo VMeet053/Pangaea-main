@@ -1,5 +1,7 @@
+import DestinationIntro from "../../DestinationIntro";
+import UniversityCardMeta from "../../UniversityCardMeta";
 import WhyStudyIcon from "../../WhyStudyIcon";
-import { formatUniversityCountry, formatUniversityFees } from "../../universityCardDetails";
+import { formatUniversityCountry } from "../../universityCardDetails";
 import React from "react";
 import "./AuSection1.css";
 import { useSiteContent } from "../../../../cms/SiteContent";
@@ -16,43 +18,9 @@ const AuSection1 = () => {
   const AuUniversity = data.universities;
   return (
     <>
-
-
-      {/* Australia hero section */}
-      {AuCountry.map((section, index) => (
-        <div className="Au-section" key={index}>
-          <section className="Au-country-hero">
-            <div className="Au-container">
-              <h1>{section.name}</h1>
-              {/* <p>{section.overview}</p> */}
-            </div>
-          </section>
-        </div>
+      {AuCountry.map((country, index) => (
+        <DestinationIntro key={index} country={country} overviewLabel={labels.overview} bannerImage="/assets/Img/AuCountry/Australia.jpg" />
       ))}
-
-      {/* Australia Overview Section */}
-      {AuCountry.map((section, index) => {
-        return (
-          <div className="Au-overview" key={index}>
-            <div className="Au-overview-container">
-              <div className="Au-left-overview">
-                <img src={section.image} alt={section.name} />
-              </div>
-              <div className="Au-right-overview">
-                <h1 className="Au-why-study-h1">
-                  {labels.overview}{" "}
-                  <span className="Au-right-overview-h1-span">
-                    {section.name}
-                  </span>
-                </h1>
-                <p>{section.overview}</p>
-              </div>
-            </div>
-          </div>
-        );
-      })}
-
-      {/* Australia- Why Study in Australia Section */}
       {AuCountry.map((section, index) => {
         return (
           <div className="Au-why-study" key={index}>
@@ -105,13 +73,7 @@ const AuSection1 = () => {
                   <h3>{uni.name}</h3>
                   <p>{formatUniversityCountry(uni.country)}</p>
 
-                  <div className="uni-meta">
-                    <span>🎓 {uni.type}</span>
-                    <span>💰 {formatUniversityFees(uni.approxFees)}</span>
-                    <span>🗼 {uni.city}</span>
-
-                    {/* <span>🏆 Rank #{uni.ranking}</span> */}
-                  </div>
+                  <UniversityCardMeta type={uni.type} fees={uni.approxFees} city={uni.city} />
 
                   <a href={uni.link}>
                     <button className="apply-btn-uni">{labels.viewDetails}</button>

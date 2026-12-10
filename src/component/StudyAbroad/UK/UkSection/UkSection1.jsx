@@ -1,5 +1,7 @@
+import DestinationIntro from "../../DestinationIntro";
+import UniversityCardMeta from "../../UniversityCardMeta";
 import WhyStudyIcon from "../../WhyStudyIcon";
-import { formatUniversityCountry, formatUniversityFees } from "../../universityCardDetails";
+import { formatUniversityCountry } from "../../universityCardDetails";
 import React from "react";
 import "./UkSection1.css";
 import { useSiteContent } from "../../../../cms/SiteContent";
@@ -19,39 +21,9 @@ const UkSection1 = () => {
   const UkUniversity = data.universities;
   return (
     <>
-      {/* UK hero section */}
-      {Country.map((section, index) => (
-        <div className="uk-section" key={index}>
-          <section className="uk-country-hero">
-            <div className="uk-container">
-              <h1>{section.name}</h1>
-              {/* <p>{section.overview}</p> */}
-            </div>
-          </section>
-        </div>
+      {Country.map((country, index) => (
+        <DestinationIntro key={index} country={country} overviewLabel={labels.overview} bannerImage="/assets/Img/UK.jpg" />
       ))}
-
-      {/* UK Overview Section */}
-      {Country.map((section, index) => {
-        return (
-          <div className="uk-overview" key={index}>
-            <div className="overview-container">
-              <div className="left-overview">
-                <img src={section.image} alt={section.name} />
-              </div>
-              <div className="right-overview">
-                <h1 className="right-overview-h1">
-                  {labels.overview}{" "}
-                  <span className="right-overview-h1-span">{section.name}</span>
-                </h1>
-                <p>{section.overview}</p>
-              </div>
-            </div>
-          </div>
-        );
-      })}
-
-      {/* UK- Why Study in UK Section */}
       {Country.map((section, index) => {
         return (
           <div className="uk-why-study" key={index}>
@@ -104,13 +76,7 @@ const UkSection1 = () => {
                   <h3>{uni.name}</h3>
                   <p>{formatUniversityCountry(uni.country)}</p>
 
-                  <div className="uni-meta">
-                    <span>🎓 12{uni.type}</span>
-                    <span>💰 {formatUniversityFees(uni.fees)}</span>
-                    <span>🗼 {uni.city}</span>
-
-                    {/* <span>🏆 Rank #{uni.ranking}</span> */}
-                  </div>
+                  <UniversityCardMeta type={uni.type} fees={uni.fees} city={uni.city} />
 
                   <a href={uni.link}>
                     <button className="apply-btn-uni">{labels.viewDetails}</button>

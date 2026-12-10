@@ -1,5 +1,7 @@
+import DestinationIntro from "../../DestinationIntro";
+import UniversityCardMeta from "../../UniversityCardMeta";
 import WhyStudyIcon from "../../WhyStudyIcon";
-import { formatUniversityCountry, formatUniversityFees } from "../../universityCardDetails";
+import { formatUniversityCountry } from "../../universityCardDetails";
 import React from "react";
 import { useSiteContent } from "../../../../cms/SiteContent";
 import "./NzSection1.css";
@@ -18,41 +20,9 @@ const NzSection1 = () => {
   const NzUniversity = data.universities;
   return (
     <>
-      {/* UK hero section */}
-      {Country.map((section, index) => (
-        <div className="Nz-section" key={index}>
-          <section className="Nz-country-hero">
-            <div className="Nz-container">
-              <h1>{section.name}</h1>
-              {/* <p>{section.overview}</p> */}
-            </div>
-          </section>
-        </div>
+      {Country.map((country, index) => (
+        <DestinationIntro key={index} country={country} overviewLabel={labels.overview} bannerImage="/assets/Img/NewZealand/NewZealand.jpg" />
       ))}
-
-      {/* UK Overview Section */}
-      {Country.map((section, index) => {
-        return (
-          <div className="Nz-overview" key={index}>
-            <div className="Nz-overview-container">
-              <div className="Nz-left-overview">
-                <img src={section.image} alt={section.name} />
-              </div>
-              <div className="Nz-right-overview">
-                <h1 className="Nz-right-overview-h1">
-                  {labels.overview}{" "}
-                  <span className="Nz-right-overview-h1-span">
-                    {section.name}
-                  </span>
-                </h1>
-                <p>{section.overview}</p>
-              </div>
-            </div>
-          </div>
-        );
-      })}
-
-      {/* UK- Why Study in UK Section */}
       {Country.map((section, index) => {
         return (
           <div className="Nz-why-study" key={index}>
@@ -105,13 +75,7 @@ const NzSection1 = () => {
                   <h3>{uni.name}</h3>
                   <p>{formatUniversityCountry(uni.country)}</p>
 
-                  <div className="uni-meta">
-                    <span>🎓 {uni.type}</span>
-                    <span>💰 {formatUniversityFees(uni.fees)}</span>
-                    <span>🗼 {uni.city}</span>
-
-                    {/* <span>🏆 Rank #{uni.ranking}</span> */}
-                  </div>
+                  <UniversityCardMeta type={uni.type} fees={uni.fees} city={uni.city} />
 
                   <a href={uni.link}>
                     <button className="apply-btn-uni">{labels.viewDetails}</button>

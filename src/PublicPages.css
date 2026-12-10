@@ -95,36 +95,83 @@
 }
 .public-page :is(a, button, input, select, textarea):focus-visible { outline: 2px solid #6094d8; outline-offset: 2px; }
 
-.public-country :is(.Au-country-hero, .Ca-country-hero, .uk-country-hero, .Nz-country-hero, .Eu-country-hero, .Us-country-hero) {
-  background-color: #102952ac;
-  min-height: clamp(220px, 32vw, 365px);
+.destination-intro {
   display: grid;
-  align-items: center;
-  padding: 28px var(--public-gutter);
-}
-.public-country :is(.Au-sections, .Ca-sections, .uk-sections, .Nz-sections, .Eu-sections, .Us-sections) { gap: clamp(18px, 4vw, 44px); }
-.public-country :is(.Au-section, .Ca-section, .uk-section, .Nz-section, .Eu-section, .Us-section) {
+  gap: clamp(16px, 2.5vw, 28px);
   width: var(--public-width);
-  margin-inline: auto;
-  padding: 0;
-  border-radius: 16px;
+  margin: 0 auto clamp(20px, 4vw, 44px);
+}
+.destination-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(220px, 30vw, 380px);
   overflow: hidden;
+  border-radius: 20px;
+  padding: clamp(24px, 5vw, 58px);
+  background: #102952;
 }
-.public-country :is(.Au-container, .Ca-container, .uk-container, .Nz-container, .Eu-container, .Us-container) {
-  max-width: none;
-  padding: 0;
-  align-items: center;
+.destination-banner img, .destination-banner::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.public-country :is(.Au-container, .Ca-container, .uk-container, .Nz-container, .Eu-container, .Us-container) h1 {
-  padding: 0;
-  border: 0;
+.destination-banner img { z-index: -2; object-fit: cover; object-position: center; }
+.destination-banner::after {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(110deg, #071a35d9 0%, #0a23417a 55%, #10295216), linear-gradient(0deg, #071a3570, transparent 60%);
+}
+.destination-banner h1 {
+  margin: 0;
   color: #fff;
-  font-size: clamp(32px, 5vw, 63px);
-  font-weight: 700;
-  text-shadow: 0 3px 16px #031528a6;
+  font-size: clamp(36px, 6.5vw, 76px);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  text-shadow: 0 2px 14px #071a3570;
 }
-.public-country :is(.Au-overview, .Ca-overview, .uk-overview, .Nz-overview, .Eu-overview, .Us-overview,
-  .Au-why-study, .Ca-why-study, .uk-why-study, .Nz-why-study, .Eu-why-study, .Us-why-study) {
+.destination-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 52px);
+  padding: clamp(16px, 3.2vw, 36px);
+  border: 1px solid var(--public-border);
+  border-radius: 20px;
+  background: var(--public-card);
+}
+.destination-overview-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.destination-overview-copy h2 {
+  margin: 0 0 14px;
+  color: var(--public-ink);
+  font-size: clamp(25px, 3.3vw, 42px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+.destination-overview-copy p {
+  max-width: 64ch;
+  margin: 0;
+  color: var(--public-muted);
+  font-size: clamp(15px, 1.4vw, 17px);
+  line-height: 1.7;
+}
+.public-country .university-card-meta span { display: flex; align-items: flex-start; gap: 8px; }
+.public-country .university-card-meta svg { flex: 0 0 auto; margin-top: 2px; color: var(--public-ink); }
+@media (max-width: 680px) {
+  .destination-banner, .destination-overview { border-radius: 14px; }
+  .destination-overview { grid-template-columns: minmax(0, 1fr); }
+  .destination-overview-photo { aspect-ratio: 16 / 10; }
+}
+.public-country :is(.Au-why-study, .Ca-why-study, .uk-why-study, .Nz-why-study, .Eu-why-study, .Us-why-study) {
   background: var(--public-card);
   color: var(--public-ink);
 }
