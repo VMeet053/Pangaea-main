@@ -1,4 +1,5 @@
 import { getDatabase } from "../server/mongodb.js";
+import { sendBookingNotification } from "../server/booking-notification.js";
 
 const validTime = (value) => typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
 const validDate = (value) => {
@@ -37,14 +38,16 @@ export async function POST(request) {
       if (!validTime(selectedSlot.time)) {
         return Response.json({ error: "Choose a valid preferred time." }, { status: 400 });
       }
-      await bookings.insertOne({
+      const bookingDocument = {
         ...formData,
         date,
         preferred_time: selectedSlot.time,
         time_zone: "Asia/Kolkata",
         status: "pending",
         created_at: new Date().toISOString(),
-      });
+      };
+      const { insertedId } = await bookings.insertOne(bookingDocument);
+      await sendBookingNotification(insertedId, bookingDocument);
       return Response.json({ booked: true, requested: true }, { status: 201 });
     }
 
@@ -65,13 +68,15 @@ export async function POST(request) {
         partialFilterExpression: { slot_time: { $type: "string" } },
       },
     );
-    await bookings.insertOne({
+    const bookingDocument = {
       ...formData,
       slot_id: selectedSlot.id,
       slot_time: selectedSlot.time,
       date,
       created_at: new Date().toISOString(),
-    });
+    };
+    const { insertedId } = await bookings.insertOne(bookingDocument);
+    await sendBookingNotification(insertedId, bookingDocument);
     return Response.json({ booked: true, requested: false }, { status: 201 });
   } catch (error) {
     if (error.code === 11000) {

@@ -2,8 +2,6 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import emailjs from "emailjs-com";
-import { EMAILJS_CONFIG } from "../../utils/emailConfig";
 import { useLocation } from "react-router-dom";
 import { useSiteContent } from "../../cms/SiteContent";
 import { requestJson } from "../../utils/api";
@@ -31,7 +29,7 @@ function BookingForm({ selectedSlot, selectedDate, insideModal = false }) {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: yupResolver(schema),
   });
@@ -48,34 +46,10 @@ function BookingForm({ selectedSlot, selectedDate, insideModal = false }) {
         body: JSON.stringify({ booking: data, selectedSlot, date: selectedDate }),
       });
 
-      if (result.requested) {
-        alert("Consultation request received. Our team will confirm your preferred time.");
-        window.location.reload();
-        return;
-      }
-
-      const emailPayload = {
-        name: `${data.first_name} ${data.last_name}`,
-        email: data.email,
-        phone: data.phone,
-        form_type: "Counseling Registration",
-        time: selectedSlot.time
-      };
-
-      emailjs.send(
-        EMAILJS_CONFIG.SERVICE_ID,
-        EMAILJS_CONFIG.TEMPLATE_ID,
-        emailPayload,
-        EMAILJS_CONFIG.PUBLIC_KEY
-      ).then(() => {
-        alert("Booking Confirmed! A confirmation email has been sent. 🎉");
-        window.location.reload();
-      }).catch((err) => {
-        console.error("EmailJS Error:", err);
-        alert("Booking Confirmed 🎉 (Auto-email failed, check EmailJS Config keys)");
-        window.location.reload();
-      });
-
+      alert(result.requested
+        ? "Consultation request received. Our team will confirm your preferred time."
+        : "Booking confirmed.");
+      window.location.reload();
     } catch (error) {
       alert("Booking failed: " + error.message);
     }
@@ -163,7 +137,7 @@ function BookingForm({ selectedSlot, selectedDate, insideModal = false }) {
         </div>
       </div>
 
-      <button type="submit">{formCopy.submitLabel}</button>
+      <button type="submit" disabled={isSubmitting}>{formCopy.submitLabel}</button>
     </form>
   );
 
