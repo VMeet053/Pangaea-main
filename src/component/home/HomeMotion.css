@@ -48,13 +48,6 @@
 @media (prefers-reduced-motion: no-preference) {
 
 
-  .home-motion .agency-slide-controls button,
-  .home-motion .agency-hero-destinations button {
-    transition: background-color 180ms ease, scale 180ms ease;
-  }
-  .home-motion .agency-slide-controls button:active,
-  .home-motion .agency-hero-destinations button:active { scale: .93; }
-
   @keyframes home-hero-wipe {
     0% { clip-path: inset(0 100% 0 0); opacity: .65; }
     100% { clip-path: inset(0); opacity: 1; }
@@ -94,10 +87,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home-motion .agency-hero-destinations,
-  .home-motion .agency-slide-controls {
-    box-shadow: 0 10px 30px -12px #061427b0;
-  }
   .home-motion .review-arc-card-1 { transform: translateZ(20px); }
 }
 
@@ -239,11 +228,5 @@
   max-width: 880px;
   font-size: clamp(33px, 5.2vw, 68px);
   text-shadow: 0 2px 20px #03142c50;
-}
-.agency-home .agency-slide-controls {
-  right: max(64px, calc((100% - var(--home-content-width, 1280px)) / 2));
-}
-@media (max-width: 600px) {
-  .agency-home .agency-slide-controls { right: 70px; }
 }
 

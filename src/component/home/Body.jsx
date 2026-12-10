@@ -37,16 +37,15 @@ export default function Body() {
   const { hero, studentReviews } = useSiteContent("home");
   const { header } = useSiteContent("site");
   const destinations = header.destinations.filter(({ path }) => hero.destinationSlides[path.split("/").filter(Boolean).at(-1)]);
-  const slides = (destinations.length ? destinations : CMS_DEFAULTS.site.header.destinations).map(({ name, path }) => ({
+  const slides = (destinations.length ? destinations : CMS_DEFAULTS.site.header.destinations).map(({ path }) => ({
     ...hero.destinationSlides[path.split("/").filter(Boolean).at(-1)],
-    name,
     path,
   }));
   const slideCount = slides.length;
 
   useEffect(() => {
     if (slideCount < 2) return;
-    const autoplay = window.matchMedia("(max-width: 760px) and (prefers-reduced-motion: no-preference)");
+    const autoplay = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const timer = window.setInterval(() => {
       if (autoplay.matches && !document.hidden) {
         setActive((index) => (index + 1) % slideCount);
@@ -136,12 +135,7 @@ export default function Body() {
   }, [reviews.length, centerReview]);
   const { phones } = useSiteContent("contact");
   const phone = phones.split("\n")[0].trim();
-  const activeIndex = active % slides.length;
-  const slide = slides[activeIndex];
-
-  function changeSlide(direction) {
-    setActive((index) => (index + direction + slides.length) % slides.length);
-  }
+  const slide = slides[active % slideCount];
 
   return (
     <main ref={home} className="agency-home home-motion">
@@ -157,21 +151,10 @@ export default function Body() {
       </div>
       <section className="agency-hero" aria-label="Study abroad highlights">
         <img key={slide.image} className="agency-cover" src={slide.image?.includes("/") ? slide.image : `/assets/Img/${slide.image}`} alt="" fetchPriority="high" />
-        <div className="agency-inner agency-banner-copy" key={slide.path}>
-          <h1>{slide.title}</h1>
-          <p>{slide.description}</p>
+        <div className="agency-inner agency-banner-copy">
+          <h1 key={slide.path + "-title"}>{slide.title}</h1>
+          <p key={slide.path + "-description"}>{slide.description}</p>
           <a className="agency-primary" href="#free-counselling">Book a free consultation <ArrowRight size={18} /></a>
-        </div>
-        <div className="agency-hero-destinations" role="group" aria-label="Choose a destination highlight">
-          {slides.map(({ name, path }, index) => (
-            <button key={path} type="button" aria-pressed={activeIndex === index} onClick={() => setActive(index)}>
-              {name}
-            </button>
-          ))}
-        </div>
-        <div className="agency-slide-controls">
-          <button type="button" aria-label="Previous slide" onClick={() => changeSlide(-1)}><ChevronLeft /></button>
-          <button type="button" aria-label="Next slide" onClick={() => changeSlide(1)}><ChevronRight /></button>
         </div>
       </section>
 
