@@ -42,8 +42,8 @@ export default function CountryFAQ({ pageId }) {
                   <ChevronDown size={20} aria-hidden="true" />
                 </button>
               </h3>
-              <div className="destination-faq-answer" id={answerId} aria-labelledby={questionId} hidden={!open}>
-                <p>{faq.answer}</p>
+              <div className="destination-faq-answer" id={answerId} aria-labelledby={questionId} aria-hidden={!open}>
+                <div className="destination-faq-answer-content"><p>{faq.answer}</p></div>
               </div>
             </article>
           );
