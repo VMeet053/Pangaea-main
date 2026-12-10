@@ -85,6 +85,38 @@ export const CMS_DEFAULTS = {
   home: {
     studentReviews: { items: [], publicUrl: "" },
     hero: {
+      destinationSlides: {
+        australia: {
+          title: "Study in Australia",
+          description: "Compare degrees and intakes at Australian universities, and get help preparing your admission and student visa applications.",
+          image: "/assets/Img/Australia.jpg",
+        },
+        "new-zealand": {
+          title: "Study in New Zealand",
+          description: "Explore universities and institutes, shortlist qualifications that fit your goals, and plan your next intake.",
+          image: "/assets/Img/NewZealand/NewZealand.jpg",
+        },
+        uk: {
+          title: "Study in the United Kingdom",
+          description: "Explore undergraduate and postgraduate courses across the UK and plan your university applications, funding and documents.",
+          image: "/assets/Img/uk-hero.jpg",
+        },
+        europe: {
+          title: "Study in Europe",
+          description: "Compare English-taught programmes across European destinations and check tuition, entry requirements and application deadlines.",
+          image: "/assets/Img/Europe/Europe_hero.png",
+        },
+        canada: {
+          title: "Study in Canada",
+          description: "Compare Canadian college and university programmes, choose an intake and prepare your admission and study permit documents.",
+          image: "/assets/Img/canada/canadaCountry.jpg",
+        },
+        "united-states": {
+          title: "Study in the USA",
+          description: "Shortlist US universities by major, location and budget, and prepare for each university’s application requirements.",
+          image: "/assets/Img/USA/USA_hero.jpg",
+        },
+      },
       slides: [
         { title: "Meet with 80+ Universities at the World Education Fair In Your City!", description: "Meet representatives from top universities from Australia, New Zealand, UK, Europe, Canada, USA...", image: "/assets/Img/h1.png", imageAlt: "Students at a university fair" },
         { title: "Get Started with a Free Instant Virtual Meet with Experts", description: "Turn your study abroad aspirations into reality through a personalized virtual interaction.", image: "/assets/Img/h2.png", imageAlt: "Virtual consultation" },

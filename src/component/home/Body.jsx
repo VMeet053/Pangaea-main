@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, FileCheck2, GraduationCap, Headphones, BookOpen, Globe2, Luggage, Plane, Notebook, Backpack, Landmark, MapPin, Compass, Ticket, BookMarked } from "lucide-react";
 import { useSiteContent } from "../../cms/SiteContent";
+import { CMS_DEFAULTS } from "../../cms/registry";
 import OurPartners from "./HomeBody/Section5/OurPartners";
 import PopularStudy from "./HomeBody/Section7/PopularStudy";
 import Blogs from "../Blogs/Blogs";
@@ -12,12 +13,6 @@ import FormCounsalting from "../freecounselling/FormCounsalting";
 import "../freecounselling/FreeCounselling.css";
 import "./AgencyHome.css";
 import "./HomeMotion.css";
-
-const defaultSlides = [
-  { country: "Australia", image: "Australia.jpg", title: "Study abroad and student visa guidance", description: "Plan your course, university application and student visa documents with Pangaea Pathways." },
-  { country: "Canada", image: "Canada.jpg", title: "Find the right university for you", description: "Compare courses, destinations and intakes with a study abroad counsellor." },
-  { country: "United Kingdom", image: "UK.jpg", title: "Prepare for your student visa application", description: "Talk through the application process and the documents you need to prepare." },
-];
 
 const steps = [
   ["Discuss your study plans", "Tell us about your education, budget and preferred intake."],
@@ -40,9 +35,13 @@ export default function Body() {
   const [active, setActive] = useState(0);
   const [activeQuestion, setActiveQuestion] = useState(null);
   const { hero, studentReviews } = useSiteContent("home");
-  const slides = hero?.slides?.length
-    ? hero.slides.map((slide, index) => ({ ...slide, country: slide.country || "Slide " + (index + 1) }))
-    : defaultSlides;
+  const { header } = useSiteContent("site");
+  const destinations = header.destinations.filter(({ path }) => hero.destinationSlides[path.split("/").filter(Boolean).at(-1)]);
+  const slides = (destinations.length ? destinations : CMS_DEFAULTS.site.header.destinations).map(({ name, path }) => ({
+    ...hero.destinationSlides[path.split("/").filter(Boolean).at(-1)],
+    name,
+    path,
+  }));
   const hasPublishedReviews = studentReviews.items.length > 0;
   const reviews = hasPublishedReviews ? studentReviews.items : sampleReviews;
   const [centerReview, setCenterReview] = useState(0);
@@ -124,7 +123,8 @@ export default function Body() {
   }, [reviews.length, centerReview]);
   const { phones } = useSiteContent("contact");
   const phone = phones.split("\n")[0].trim();
-  const slide = slides[active] ?? slides[0];
+  const activeIndex = active % slides.length;
+  const slide = slides[activeIndex];
 
   function changeSlide(direction) {
     setActive((index) => (index + direction + slides.length) % slides.length);
@@ -144,15 +144,15 @@ export default function Body() {
       </div>
       <section className="agency-hero" aria-label="Study abroad highlights">
         <img key={slide.image} className="agency-cover" src={slide.image?.includes("/") ? slide.image : `/assets/Img/${slide.image}`} alt="" fetchPriority="high" />
-        <div className="agency-inner agency-banner-copy" key={active} aria-live="polite">
+        <div className="agency-inner agency-banner-copy" key={slide.path} aria-live="polite">
           <h1>{slide.title}</h1>
           <p>{slide.description}</p>
           <a className="agency-primary" href="#free-counselling">Book a free consultation <ArrowRight size={18} /></a>
         </div>
         <div className="agency-hero-destinations" role="group" aria-label="Choose a destination highlight">
-          {slides.map(({ country }, index) => (
-            <button key={index} type="button" aria-pressed={active === index} onClick={() => setActive(index)}>
-              {country}
+          {slides.map(({ name, path }, index) => (
+            <button key={path} type="button" aria-pressed={activeIndex === index} onClick={() => setActive(index)}>
+              {name}
             </button>
           ))}
         </div>
