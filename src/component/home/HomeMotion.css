@@ -195,7 +195,7 @@
 
 
 
-:is(.agency-home.home-motion, .public-country) { clip-path: inset(0); }
+:is(.agency-home.home-motion, .public-study-backdrop) { clip-path: inset(0); }
 
 @supports (overflow: clip) and selector(:has(.home-globe-layer)) {
   :is(body, #root):has(.home-globe-layer) { overflow-x: clip; }

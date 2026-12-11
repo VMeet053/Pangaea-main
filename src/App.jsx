@@ -62,18 +62,22 @@ function PublicLayout() {
   useSmoothWheel(key);
   const path = pathname.toLowerCase().replace(/\/$/, "") || "/";
   const countryPage = path.startsWith("/study/");
+  const showStudyBackdrop = countryPage || path === "/contact";
+  const pageClass = ["public-page", countryPage && "public-country", showStudyBackdrop && "public-study-backdrop"].filter(Boolean).join(" ");
 
   return (
     <>
       <Header />
       {path === "/" ? <Outlet /> : (
-        <div className={countryPage ? "public-page public-country" : "public-page"} data-page={path}>
-          {countryPage && (
-            <div className="home-globe-layer" aria-hidden="true">
-              <BackgroundGlobe />
-            </div>
+        <div className={pageClass} data-page={path}>
+          {showStudyBackdrop && (
+            <>
+              <div className="home-globe-layer" aria-hidden="true">
+                <BackgroundGlobe />
+              </div>
+              <StudyIconScatter />
+            </>
           )}
-          {countryPage && <StudyIconScatter />}
           {path !== "/contact" && <nav className="public-breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link><span aria-hidden="true">/</span>
             <span aria-current="page">{pageLabels[path]}</span>

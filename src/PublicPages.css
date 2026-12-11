@@ -95,12 +95,12 @@
 }
 .public-page :is(a, button, input, select, textarea):focus-visible { outline: 2px solid #6094d8; outline-offset: 2px; }
 
-.public-country {
+.public-study-backdrop {
   position: relative;
   isolation: isolate;
 }
 
-.public-country .home-icon-scatter { z-index: -1; }
+.public-study-backdrop .home-icon-scatter { z-index: -1; }
 
 .destination-intro {
   width: var(--public-width);
@@ -334,6 +334,8 @@
   .public-page .blog-container .blog-hero { height: auto; }
 }
 
+.public-study-backdrop[data-page="/contact"] .contact-section { background: transparent; }
+
 .public-page[data-page="/contact"] .contact-container {
   grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
   gap: 0;
@@ -403,6 +405,8 @@
 .public-page[data-page="/contact"] .contact-form {
   border: 0;
   border-radius: 0;
+  background: var(--public-card);
+  background: color-mix(in srgb, var(--public-card) 78%, transparent);
   box-shadow: none;
 }
 
