@@ -52,6 +52,7 @@
 .pte-hero-visual img {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 430px;
   object-fit: contain;
   transform: rotateY(-8deg) rotateX(3deg) translateZ(12px);

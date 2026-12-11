@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/assets/Logo/PP-2.png" />
     <title>Pangaea Pathways</title>
+    <script>
+      if (/^\/pte\/?$/i.test(location.pathname)) {
+        const illustration = document.createElement("link");
+        illustration.rel = "preload";
+        illustration.as = "image";
+        illustration.type = "image/webp";
+        illustration.href = "/assets/Img/pte/pte-study-illustration.webp";
+        illustration.setAttribute("fetchpriority", "high");
+        document.head.append(illustration);
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

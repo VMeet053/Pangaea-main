@@ -235,7 +235,7 @@ export const CMS_DEFAULTS = {
   },
   pte: {
     title: "PTE",
-    image: "/assets/Img/pte/pte-study-illustration.png",
+    image: "/assets/Img/pte/pte-study-illustration.webp",
     intro: "PTE Academic is the world's leading computer based test of English for study abroad and immigration. Typically, PTE Academic results are available within five business days.",
     info: [
       { title: "Artificial intelligence", description: "A scoring means that it’s not simply a single human assessing your English language skills, but a very clever algorithm that mimics how human markers would score, based on many responses." },

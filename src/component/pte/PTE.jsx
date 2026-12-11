@@ -34,9 +34,10 @@ const fields = [
 
 export default function PTE() {
   const content = useSiteContent("pte");
-  const heroImage = content.image === "/assets/Img/pte/pte-footer.png"
-    ? "/assets/Img/pte/pte-study-illustration.png"
+  const heroImage = ["/assets/Img/pte/pte-footer.png", "/assets/Img/pte/pte-study-illustration.png"].includes(content.image)
+    ? "/assets/Img/pte/pte-study-illustration.webp"
     : content.image;
+  const isDefaultHero = heroImage === "/assets/Img/pte/pte-study-illustration.webp";
   const [feedback, setFeedback] = useState(null);
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({
     resolver: yupResolver(schema),
@@ -68,7 +69,10 @@ export default function PTE() {
         </div>
         {heroImage && (
           <div className="pte-hero-visual">
-            <img src={heroImage} alt="" fetchPriority="high" />
+            <img
+              src={heroImage} alt="" fetchPriority="high" decoding="async"
+              width={isDefaultHero ? 1024 : undefined} height={isDefaultHero ? 949 : undefined}
+            />
           </div>
         )}
       </header>
