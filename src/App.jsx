@@ -62,7 +62,7 @@ function PublicLayout() {
   useSmoothWheel(key);
   const path = pathname.toLowerCase().replace(/\/$/, "") || "/";
   const countryPage = path.startsWith("/study/");
-  const showStudyBackdrop = countryPage || path === "/contact";
+  const showStudyBackdrop = countryPage || path === "/contact" || path === "/free-counselling";
   const pageClass = ["public-page", countryPage && "public-country", showStudyBackdrop && "public-study-backdrop"].filter(Boolean).join(" ");
 
   return (

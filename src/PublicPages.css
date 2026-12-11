@@ -299,7 +299,56 @@
   border-radius: 14px;
   background: var(--public-navy);
 }
-.public-page[data-page="/free-counselling"] .counselling-box { width: var(--public-width); }
+[data-page="/free-counselling"] {
+  --booking-edge: #bfcee5;
+  --booking-glow: #6094d829;
+  background:
+    radial-gradient(ellipse at 50% 28%, var(--booking-glow), transparent 64%),
+    var(--public-surface);
+}
+
+.dark [data-page="/free-counselling"] {
+  --booking-edge: #293e5f;
+  --booking-glow: #3d6fa036;
+}
+
+.public-page[data-page="/free-counselling"] > .slot-selector-container {
+  color: #fff;
+  background: linear-gradient(140deg, #244f80, #102952 65%);
+  box-shadow: 0 5px 0 #0a1c39, 0 18px 32px -18px #071b3fa6;
+}
+
+.public-page[data-page="/free-counselling"] .counselling-box {
+  width: var(--public-width);
+  padding: clamp(20px, 4vw, 44px);
+  border-radius: clamp(14px, 2vw, 24px);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--booking-glow), transparent 42%),
+    var(--public-card);
+  box-shadow:
+    0 7px 0 -1px var(--booking-edge),
+    0 24px 48px -24px #071b3f85;
+}
+
+.public-page[data-page="/free-counselling"] .counselling-box h2 {
+  color: var(--public-ink);
+  font-weight: 720;
+  letter-spacing: -.035em;
+}
+
+.public-page[data-page="/free-counselling"] .counselling-box > p {
+  color: var(--public-muted);
+}
+
+.public-page[data-page="/free-counselling"] .counselling-form button[type="submit"] {
+  background: linear-gradient(160deg, #254e7e, #102952 72%);
+  box-shadow: 0 3px 0 #081a35;
+}
+
+.public-page[data-page="/free-counselling"] .counselling-form button[type="submit"]:active:not(:disabled) {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 #081a35;
+}
 
 .public-page + .pathways-footer { background: #102952; }
 @media (max-width: 780px) {
