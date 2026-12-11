@@ -1,21 +1,14 @@
 import DestinationIntro from "../../DestinationIntro";
-import UniversityCardMeta from "../../UniversityCardMeta";
+import DestinationUniversities from "../../DestinationUniversities";
 import WhyStudyIcon from "../../WhyStudyIcon";
-import { formatUniversityCountry } from "../../universityCardDetails";
 import React from "react";
 import "./UsSection1.css";
 import { useSiteContent } from "../../../../cms/SiteContent";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 import UsCourse from "./UsCourse/UsCourse";
 import StudyInfoPanels from "../../StudyInfoPanels";
 const UsSection1 = () => {
   const { data, labels } = useSiteContent("study-united-states");
   const Country = Array.isArray(data.country) ? data.country : [data.country];
-  const USAUniversity = data.universities;
   return (
     <>
       {Country.map((country, index) => (
@@ -45,46 +38,7 @@ const UsSection1 = () => {
         );
       })}
 
-      {/* Usa Universities Section */}
-      <section className="uni-swiper-section" id="destination-universities">
-        <h2 className="uni-h1">
-          {labels.universityHeading} {Country[0]?.name}
-        </h2>
-
-        <Swiper
-          modules={[Navigation, Pagination, Autoplay]}
-          spaceBetween={30}
-          slidesPerView={3}
-          navigation={true}
-          pagination={{ clickable: true }}
-          autoplay={{ delay: 3500 }}
-          loop={true}
-          breakpoints={{
-            0: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1200: { slidesPerView: 3 },
-          }}
-        >
-          {USAUniversity.map((uni, index) => (
-            <SwiperSlide key={index}>
-              <div className="uni-card">
-                {/* Use first image if images is an array and normalize public path */}
-                <img src={uni.images} alt={uni.name} className="uni-card-img" />
-                <div className="uni-card-body">
-                  <h3>{uni.name}</h3>
-                  <p>{formatUniversityCountry(uni.country)}</p>
-
-                  <UniversityCardMeta type={uni.type_of_course} fees={uni.fees_approx} city={uni.city} />
-
-                  <a href={uni.link}>
-                    <button className="apply-btn-uni">{labels.viewDetails}</button>
-                  </a>
-                </div>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </section>
+      <DestinationUniversities universities={data.universities} country={Country[0]?.name} labels={labels} />
       <UsCourse />
       <StudyInfoPanels pageId="study-united-states" />
     </>
