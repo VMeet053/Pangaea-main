@@ -102,6 +102,15 @@
 
 .public-study-backdrop .home-icon-scatter { z-index: -1; }
 
+[data-page="/free-counselling"] .home-study-icon:not(:is(.home-study-icon-1, .home-study-icon-2, .home-study-icon-5, .home-study-icon-11)) {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  [data-page="/free-counselling"] .home-icon-scatter { display: none; }
+}
+
+
 .destination-intro {
   width: var(--public-width);
   margin: 0 auto clamp(20px, 4vw, 44px);
