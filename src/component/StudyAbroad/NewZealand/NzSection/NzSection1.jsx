@@ -21,7 +21,7 @@ const NzSection1 = () => {
   return (
     <>
       {Country.map((country, index) => (
-        <DestinationIntro key={index} country={country} overviewLabel={labels.overview} bannerImage={data.bannerImage} />
+        <DestinationIntro key={index} country={country} overviewLabel={labels.overview} data={data} />
       ))}
       {Country.map((section, index) => {
         return (
@@ -48,7 +48,7 @@ const NzSection1 = () => {
       })}
 
       {/* University Swiper */}
-      <section className="uni-swiper-section">
+      <section className="uni-swiper-section" id="destination-universities">
         <h2 className="Nz-why-study-h1">
           {labels.universityHeading} {Country[0]?.name}
         </h2>

@@ -20,7 +20,7 @@ export default function CountryFAQ({ pageId }) {
   };
 
   return (
-    <section className="destination-faq" aria-labelledby={id + "-title"}>
+    <section id="destination-faq" className="destination-faq" aria-labelledby={id + "-title"}>
       <script type="application/ld+json">{JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
       <header className="destination-faq-heading">
         <h2 id={id + "-title"}>{labels.faqHeading}</h2>

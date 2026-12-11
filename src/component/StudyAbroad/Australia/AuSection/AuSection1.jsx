@@ -19,7 +19,7 @@ const AuSection1 = () => {
   return (
     <>
       {AuCountry.map((country, index) => (
-        <DestinationIntro key={index} country={country} overviewLabel={labels.overview} bannerImage={data.bannerImage} />
+        <DestinationIntro key={index} country={country} overviewLabel={labels.overview} data={data} />
       ))}
       {AuCountry.map((section, index) => {
         return (
@@ -46,7 +46,7 @@ const AuSection1 = () => {
       })}
 
       {/* University Swiper */}
-      <section className="uni-swiper-section">
+      <section className="uni-swiper-section" id="destination-universities">
         <h2 className="Au-why-study-h1">
           {labels.universityHeading} {AuCountry[0]?.name}
         </h2>

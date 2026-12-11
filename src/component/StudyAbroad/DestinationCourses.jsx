@@ -10,7 +10,7 @@ export default function DestinationCourses({ pageId }) {
   if (!data.courses.length) return null;
 
   return (
-    <section className="destination-courses" aria-labelledby={titleId}>
+    <section id="destination-courses" className="destination-courses" aria-labelledby={titleId}>
       <div className="destination-courses-header">
         <h2 id={titleId}>{labels.coursesHeading} {country?.name}</h2>
         <Link to="/course" className="destination-courses-link">

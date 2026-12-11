@@ -109,113 +109,112 @@
   margin: 0 auto clamp(20px, 4vw, 44px);
 }
 .destination-banner {
-  position: relative;
-  isolation: isolate;
   display: grid;
-  align-items: end;
-  min-height: clamp(300px, 36vw, 460px);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: clamp(350px, 38vw, 510px);
   overflow: hidden;
-  border-radius: 22px;
-  padding: clamp(20px, 5vw, 58px);
-  background: #102952;
-  box-shadow: 0 20px 40px -28px #0b244f9c;
+  padding: 10px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #0a1d3b, #173d70);
+  box-shadow: 0 22px 42px -27px #0b244fa8;
 }
-.destination-banner img, .destination-banner::after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.destination-banner img { z-index: -2; object-fit: cover; object-position: center; }
-.destination-banner::after {
-  z-index: -1;
-  content: "";
-  background: linear-gradient(90deg, #071a35bf, #071a3530 58%, transparent),
-    linear-gradient(0deg, #071a35e6, #071a3533 58%, transparent 78%);
+.destination-banner-copy {
+  align-self: center;
+  padding: clamp(24px, 4.5vw, 62px);
 }
 .destination-banner h1 {
   margin: 0;
   color: #fff;
-  font-size: clamp(40px, 6.8vw, 84px);
+  font-size: clamp(37px, 5.4vw, 78px);
   font-weight: 750;
-  line-height: 1.05;
-  letter-spacing: -.035em;
-  text-shadow: 0 2px 14px #071a3570;
+  line-height: 1.02;
+  letter-spacing: -.045em;
   overflow-wrap: anywhere;
 }
-.destination-banner-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(16px, 2.5vw, 26px); }
+.destination-banner h1 span {
+  display: block;
+  margin-bottom: 14px;
+  color: #c5e2ff;
+  font-size: clamp(15px, 2vw, 22px);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.destination-banner-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 68px 18px 18px 18px;
+  background: #224774;
+}
+.destination-banner-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.destination-banner-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: clamp(20px, 3vw, 34px); }
 .destination-banner-actions a {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 8px 13px;
-  border: 1px solid #ffffff70;
+  padding: 8px 12px;
   border-radius: 8px;
-  color: #fff;
-  background: #102952d9;
+  color: #e6f2ff;
   font-size: 14px;
   font-weight: 650;
   text-decoration: none;
 }
-.destination-banner-actions a:first-child { color: #102952; background: #fff; border-color: #fff; }
-.destination-banner-actions a:hover { box-shadow: 0 0 0 1px #fff; }
+.destination-banner-actions a:first-child { color: #102952; background: #fff; }
+.destination-banner-actions a:first-child:hover { background: #dcecff; }
+.destination-banner-actions a:not(:first-child):hover { background: #ffffff1f; }
 .destination-banner-actions a svg { flex: 0 0 auto; }
 .destination-overview {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   align-items: center;
-  gap: clamp(18px, 4.5vw, 68px);
-  padding: clamp(16px, 3vw, 38px);
+  gap: clamp(20px, 4.5vw, 64px);
+  padding: clamp(20px, 4vw, 46px);
   border: 1px solid var(--public-border);
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--public-card);
-  background: color-mix(in srgb, var(--public-card) 88%, transparent);
-  box-shadow: 0 14px 36px -28px #1029528c;
+  background: color-mix(in srgb, var(--public-card) 90%, transparent);
 }
 .destination-overview-photo {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 13px;
-  box-shadow: 5px 6px 0 var(--public-border), 0 14px 22px -14px #10295273;
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .destination-overview-photo { transition: transform 240ms ease; }
-  .destination-overview-photo:hover { transform: perspective(900px) rotateY(3deg) rotateX(2deg) translateY(-3px); }
-}
-.destination-overview-copy::before {
-  display: block;
-  width: 36px;
-  height: 3px;
-  margin: 0 0 15px;
-  border-radius: 8px;
-  background: #4c8bd8;
-  content: "";
+  border-radius: 12px 12px 48px 12px;
+  box-shadow: 6px 6px 0 var(--public-border);
 }
 .destination-overview-copy h2 {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   scroll-margin-top: 112px;
   color: var(--public-ink);
-  font-size: clamp(25px, 3.3vw, 42px);
+  font-size: clamp(25px, 3vw, 42px);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -.025em;
+  line-height: 1.12;
+  letter-spacing: -.03em;
 }
-.destination-overview-copy p {
-  max-width: 59ch;
-  margin: 0;
-  color: var(--public-muted);
-  font-size: clamp(15px, 1.4vw, 17px);
-  line-height: 1.75;
+.destination-overview-copy p { max-width: 60ch; margin: 0; color: var(--public-muted); font-size: clamp(15px, 1.35vw, 17px); line-height: 1.75; }
+.destination-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.destination-shortcuts a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--public-border);
+  border-radius: 8px;
+  background: var(--public-surface);
+  color: var(--public-ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
 }
+.destination-shortcuts a:hover { border-color: currentColor; }
+.public-country :is(#destination-universities, #destination-courses, #destination-faq) { scroll-margin-top: 112px; }
 .public-country .university-card-meta span { display: flex; align-items: flex-start; gap: 8px; }
 .public-country .university-card-meta svg { flex: 0 0 auto; margin-top: 2px; color: var(--public-ink); }
-@media (max-width: 680px) {
-  .destination-banner, .destination-overview { border-radius: 14px; }
-  .destination-banner::after { background: linear-gradient(0deg, #071a35f2, #071a3580 48%, transparent 90%); }
-  .destination-overview { grid-template-columns: minmax(0, 1fr); }
-  .destination-overview-photo { aspect-ratio: 16 / 10; }
+@media (max-width: 760px) {
+  .destination-banner, .destination-overview { grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
+  .destination-banner { min-height: 0; padding: 7px; }
+  .destination-banner-media { grid-row: 1; aspect-ratio: 16 / 9; border-radius: 11px 11px 34px 11px; }
+  .destination-overview-photo { aspect-ratio: 16 / 10; border-radius: 10px 10px 30px 10px; }
 }
 .public-country :is(.Au-why-study, .Ca-why-study, .uk-why-study, .Nz-why-study, .Eu-why-study, .Us-why-study) {
   background: transparent;
