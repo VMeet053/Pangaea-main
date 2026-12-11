@@ -2,7 +2,7 @@ import BackgroundGlobe from "./BackgroundGlobe";
 import StudyIconScatter from "./StudyIconScatter";
 import TrendingCourses from "../TrendingCourses/TrendingCourses";
 import DreamDestination from "./HomeBody/Section6/DreamDestination";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, FileCheck2, GraduationCap, Headphones } from "lucide-react";
 import { useSiteContent } from "../../cms/SiteContent";
@@ -32,17 +32,62 @@ const sampleReviews = [
   { destination: "Application preparation", quote: "Having a checklist made it easier to organise my transcripts and track which documents I still needed." },
   { destination: "Student visa guidance", quote: "We went through the documents I had and the questions I needed to follow up on before taking the next step." },
 ];
+const bannerImages = {
+  "/assets/Img/Australia.jpg": "australia",
+  "/assets/Img/NewZealand/NewZealand.jpg": "new-zealand",
+  "/assets/Img/uk-hero.jpg": "uk",
+  "/assets/Img/Europe/Europe_hero.png": "europe",
+  "/assets/Img/canada/canadaCountry.jpg": "canada",
+  "/assets/Img/USA/USA_hero.jpg": "usa",
+};
+
+function bannerSource(image) {
+  const path = image?.includes("/") ? image : `/assets/Img/${image}`;
+  const optimized = bannerImages[path];
+  return optimized ? `/assets/Img/home-banner/${optimized}.webp` : path;
+}
+
 export default function Body() {
   const [active, setActive] = useState(0);
   const [activeQuestion, setActiveQuestion] = useState(null);
   const { hero, studentReviews } = useSiteContent("home");
   const { header } = useSiteContent("site");
-  const destinations = header.destinations.filter(({ path }) => hero.destinationSlides[path.split("/").filter(Boolean).at(-1)]);
-  const slides = (destinations.length ? destinations : CMS_DEFAULTS.site.header.destinations).map(({ path }) => ({
-    ...hero.destinationSlides[path.split("/").filter(Boolean).at(-1)],
-    path,
-  }));
+  const slides = useMemo(() => {
+    const destinations = header.destinations.filter(({ path }) => hero.destinationSlides[path.split("/").filter(Boolean).at(-1)]);
+    return (destinations.length ? destinations : CMS_DEFAULTS.site.header.destinations).map(({ path }) => {
+      const slide = hero.destinationSlides[path.split("/").filter(Boolean).at(-1)];
+      return { ...slide, path, image: bannerSource(slide.image) };
+    });
+  }, [header.destinations, hero.destinationSlides]);
   const slideCount = slides.length;
+  const requestedSlide = slides[active % slideCount];
+  const [displayedSlide, setDisplayedSlide] = useState(requestedSlide);
+  const slide = requestedSlide.image === displayedSlide.image ? requestedSlide : displayedSlide;
+
+  useEffect(() => {
+    const preload = () => slides.slice(1).forEach(({ image: src }) => {
+      const image = new Image();
+      image.fetchPriority = "low";
+      image.src = src;
+    });
+    // Give the first slide and the rest of the page a head start.
+    const timer = window.setTimeout(preload, 600);
+    return () => window.clearTimeout(timer);
+  }, [slides]);
+
+  useEffect(() => {
+    if (requestedSlide.image === displayedSlide.image) return;
+    let current = true;
+    const image = new Image();
+    image.fetchPriority = "high";
+    image.src = requestedSlide.image;
+    image.decode().then(() => {
+      if (current) setDisplayedSlide(requestedSlide);
+    }).catch(() => {
+      // Keep the current slide visible if a CMS image fails to load.
+    });
+    return () => { current = false; };
+  }, [requestedSlide, displayedSlide.image]);
 
   useEffect(() => {
     if (slideCount < 2) return;
@@ -136,7 +181,6 @@ export default function Body() {
   }, [reviews.length, centerReview]);
   const { phones } = useSiteContent("contact");
   const phone = phones.split("\n")[0].trim();
-  const slide = slides[active % slideCount];
 
   function changeSlide(direction) {
     setActive((index) => (index + direction + slideCount) % slideCount);
@@ -149,7 +193,7 @@ export default function Body() {
       </div>
       <StudyIconScatter />
       <section className="agency-hero" aria-label="Study abroad highlights">
-        <img key={slide.image} className="agency-cover" src={slide.image?.includes("/") ? slide.image : `/assets/Img/${slide.image}`} alt="" fetchPriority="high" />
+        <img key={slide.image} className="agency-cover" src={slide.image} alt="" fetchPriority="high" />
         <div className="agency-inner agency-banner-copy">
           <h1 key={slide.path + "-title"}>{slide.title}</h1>
           <p key={slide.path + "-description"}>{slide.description}</p>
