@@ -14,7 +14,6 @@ export default function DestinationIntro({ country, overviewLabel, data }) {
   return (
     <div className="destination-intro">
       <header className="destination-banner">
-        <img className="destination-banner-photo" src={data.bannerImage} alt="" fetchPriority="high" />
         <div className="destination-banner-copy">
           <h1><span>Study in</span>{" "}{country.name}</h1>
           <div className="destination-banner-actions">
@@ -22,6 +21,7 @@ export default function DestinationIntro({ country, overviewLabel, data }) {
             <a href={"#" + overviewId}>Overview <ArrowDown size={17} aria-hidden="true" /></a>
           </div>
         </div>
+        <img className="destination-banner-photo" src={data.bannerImage} alt="" fetchPriority="high" />
       </header>
       <section className="destination-overview" aria-labelledby={overviewId}>
         <img className="destination-overview-photo" src={country.image} alt={country.name} decoding="async" />

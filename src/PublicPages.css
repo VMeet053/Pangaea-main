@@ -111,68 +111,58 @@
   background: var(--public-card);
   box-shadow: 0 22px 55px -34px #10295280;
 }
-.destination-banner {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: end;
-  min-height: clamp(340px, 39vw, 500px);
-  padding: clamp(20px, 4vw, 48px);
-  background: #102952;
+.destination-banner { background: var(--public-card); }
+.destination-banner-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding: clamp(20px, 4vw, 42px) clamp(20px, 4vw, 48px);
 }
 .destination-banner-photo {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
+  height: clamp(145px, 22vw, 285px);
   object-fit: cover;
-  object-position: center;
-}
-.destination-banner-copy {
-  justify-self: start;
-  width: fit-content;
-  max-width: min(100%, 600px);
-  padding: clamp(20px, 3.4vw, 42px);
-  border: 1px solid #ffffff52;
-  border-radius: 16px;
-  background: #0a1f40f0;
-  box-shadow: 0 18px 40px -22px #00132dd9;
+  object-position: 50% 58%;
 }
 .destination-banner h1 {
   margin: 0;
-  color: #fff;
-  font-size: clamp(35px, 5.4vw, 74px);
+  min-width: 0;
+  color: var(--public-ink);
+  font-size: clamp(34px, 5vw, 66px);
   font-weight: 750;
-  line-height: 1.04;
-  letter-spacing: -.045em;
+  line-height: 1.05;
+  letter-spacing: -.035em;
   overflow-wrap: anywhere;
 }
 .destination-banner h1 span {
   display: block;
   margin-bottom: 7px;
-  color: #c5e2ff;
-  font-size: clamp(15px, 1.5vw, 20px);
+  color: var(--public-muted);
+  font-size: clamp(15px, 1.5vw, 19px);
   font-weight: 600;
   letter-spacing: 0;
 }
-.destination-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(16px, 2vw, 24px); }
+.destination-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .destination-banner-actions a {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  border: 1px solid #ffffff60;
+  border: 1px solid var(--public-border);
   border-radius: 8px;
-  color: #f0f7ff;
+  color: var(--public-ink);
+  background: var(--public-surface);
   font-size: 14px;
   font-weight: 650;
   text-decoration: none;
 }
-.destination-banner-actions a:first-child { color: #102952; background: #fff; border-color: #fff; }
-.destination-banner-actions a:first-child:hover { background: #dcecff; }
-.destination-banner-actions a:not(:first-child):hover { background: #ffffff1f; }
+.destination-banner-actions a:first-child { color: #fff; background: #102952; border-color: #102952; }
+.destination-banner-actions a:first-child:hover { background: #244775; }
+.destination-banner-actions a:not(:first-child):hover { border-color: currentColor; }
 .destination-banner-actions a svg, .destination-shortcuts svg { flex: 0 0 auto; }
 .destination-overview {
   display: grid;
@@ -227,8 +217,6 @@
 .public-country .university-card-meta svg { flex: 0 0 auto; margin-top: 2px; color: var(--public-ink); }
 @media (max-width: 760px) {
   .destination-intro { border-radius: 16px; }
-  .destination-banner { min-height: clamp(320px, 80vw, 410px); padding: 12px; }
-  .destination-banner-copy { width: 100%; max-width: none; padding: 16px; border-radius: 11px; }
   .destination-banner-actions { gap: 6px; }
   .destination-banner-actions a { padding-inline: 8px; font-size: 13px; }
   .destination-overview { grid-template-columns: minmax(0, 1fr); }
