@@ -293,11 +293,10 @@
 .public-country :is(.uni-swiper-section, .faq-section) { width: var(--public-width); margin-inline: auto; }
 .public-country .faq-container { width: 100%; }
 .public-page[data-page="/free-counselling"] > .slot-selector-container {
-  width: var(--public-width) !important;
-  margin: 0 auto 20px;
-  padding: clamp(18px, 4vw, 35px);
-  border-radius: 14px;
-  background: var(--public-navy);
+  max-width: min(900px, var(--public-width));
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 36px);
+  border-radius: clamp(14px, 2vw, 24px);
 }
 [data-page="/free-counselling"] {
   --booking-edge: #bfcee5;
@@ -316,6 +315,62 @@
   color: #fff;
   background: linear-gradient(140deg, #244f80, #102952 65%);
   box-shadow: 0 5px 0 #0a1c39, 0 18px 32px -18px #071b3fa6;
+}
+
+[data-page="/free-counselling"] .slot-heading {
+  margin: 0 0 22px;
+  color: #fff;
+  font-size: clamp(21px, 3vw, 32px);
+  line-height: 1.2;
+}
+
+[data-page="/free-counselling"] .slot-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+[data-page="/free-counselling"] :is(.slot-date-field, .preferred-slot) {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  margin: 0;
+  text-align: left;
+}
+
+[data-page="/free-counselling"] .slot-date-field > span {
+  margin: 0;
+}
+
+[data-page="/free-counselling"] .slot-fields .date-picker-input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 48px;
+  margin: 0;
+}
+
+[data-page="/free-counselling"] .slot-fields > .slot-message {
+  align-self: end;
+}
+
+[data-page="/free-counselling"] .slot-fields .slot-message {
+  margin: 0;
+  text-align: left;
+  color: #e1edff;
+}
+
+[data-page="/free-counselling"] .slot-booking:not(:empty) {
+  margin-top: 16px;
+}
+
+@media (max-width: 560px) {
+  [data-page="/free-counselling"] .slot-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .public-page[data-page="/free-counselling"] .counselling-box {
