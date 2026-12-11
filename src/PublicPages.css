@@ -258,9 +258,14 @@
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: var(--public-surface);
-  color: var(--public-ink);
+  background: var(--topic-background, #d9e9ff);
+  color: var(--topic-ink, #174d94);
 }
+.why-study-topic-icon[data-tone="green"] { --topic-background: #c9f1e0; --topic-ink: #075a40; }
+.why-study-topic-icon[data-tone="amber"] { --topic-background: #ffdfa9; --topic-ink: #753b05; }
+.why-study-topic-icon[data-tone="cyan"] { --topic-background: #c6effa; --topic-ink: #07556c; }
+.why-study-topic-icon[data-tone="violet"] { --topic-background: #e8dcff; --topic-ink: #5934a2; }
+.why-study-topic-icon[data-tone="rose"] { --topic-background: #ffd8e3; --topic-ink: #90254a; }
 .public-country :is(.Au-why-study-card, .Ca-why-study-card, .why-study-card, .Nz-why-study-card, .Eu-why-study-card, .Us-why-study-card) h3 {
   margin: 12px 0 8px;
   color: var(--public-ink);
