@@ -105,25 +105,20 @@
 .destination-intro {
   width: var(--public-width);
   margin: 0 auto clamp(20px, 4vw, 44px);
-  overflow: hidden;
-  border: 1px solid var(--public-border);
-  border-radius: 24px;
-  background: var(--public-card);
-  box-shadow: 0 22px 55px -34px #10295280;
 }
-.destination-banner { background: var(--public-card); }
 .destination-banner-copy {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px 28px;
-  padding: clamp(20px, 4vw, 42px) clamp(20px, 4vw, 48px);
+  padding-block: 6px clamp(18px, 3vw, 32px);
 }
 .destination-banner-photo {
   display: block;
   width: 100%;
-  height: clamp(145px, 22vw, 285px);
+  height: clamp(150px, 23vw, 285px);
+  border-radius: 8px;
   object-fit: cover;
   object-position: 50% 58%;
 }
@@ -166,19 +161,19 @@
 .destination-banner-actions a svg, .destination-shortcuts svg { flex: 0 0 auto; }
 .destination-overview {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
   align-items: center;
   gap: clamp(18px, 3.5vw, 48px);
-  padding: clamp(20px, 4vw, 48px);
+  margin-top: clamp(28px, 5vw, 64px);
 }
 .destination-overview-photo {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 8px;
 }
-.destination-overview-copy { min-width: 0; }
+.destination-overview-copy { min-width: 0; grid-column: 1; grid-row: 1; }
 .destination-overview-copy h2 {
   margin: 0 0 14px;
   scroll-margin-top: 112px;
@@ -193,8 +188,8 @@
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 14px;
-  padding-top: 16px;
+  gap: 8px 24px;
+  padding-top: 8px;
   border-top: 1px solid var(--public-border);
 }
 .destination-shortcuts a {
@@ -202,21 +197,17 @@
   min-height: 44px;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
-  border: 1px solid var(--public-border);
-  border-radius: 8px;
-  background: var(--public-surface);
+  padding-block: 8px;
   color: var(--public-ink);
   font-size: 14px;
   font-weight: 650;
   text-decoration: none;
 }
-.destination-shortcuts a:hover { border-color: currentColor; }
+.destination-shortcuts a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .public-country :is(#destination-universities, #destination-courses, #destination-faq) { scroll-margin-top: 112px; }
 .public-country .university-card-meta span { display: flex; align-items: flex-start; gap: 8px; }
 .public-country .university-card-meta svg { flex: 0 0 auto; margin-top: 2px; color: var(--public-ink); }
 @media (max-width: 760px) {
-  .destination-intro { border-radius: 16px; }
   .destination-banner-actions { gap: 6px; }
   .destination-banner-actions a { padding-inline: 8px; font-size: 13px; }
   .destination-overview { grid-template-columns: minmax(0, 1fr); }
