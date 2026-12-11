@@ -205,7 +205,7 @@ export const CMS_DEFAULTS = {
     heroDescription: "Pangaea has partnered with some of the best universities to study abroad giving students the option to choose from the best of the best for making their dreams come true. With an impressive roster of more than 200 foreign universities, we offer Indian students excellent opportunities for studying abroad.",
     countries: ["Australia", "New Zealand", "UK", "Europian", "Canada", "USA"],
     universities: [...australiaUniversities, ...newZealandUniversities, ...ukUniversities, ...europeUniversities, ...canadaUniversities, ...usUniversities],
-    heroImage: "/assets/Img/university-campus-3d.png",
+    heroImage: "/assets/Img/university-campus-3d.webp",
     searchPlaceholder: "Search University",
   },
   courses: {

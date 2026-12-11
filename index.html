@@ -7,12 +7,17 @@
     <link rel="icon" type="image/png" href="/assets/Logo/PP-2.png" />
     <title>Pangaea Pathways</title>
     <script>
-      if (/^\/pte\/?$/i.test(location.pathname)) {
+      const imageByRoute = {
+        "/pte": "/assets/Img/pte/pte-study-illustration.webp",
+        "/partnered-universities": "/assets/Img/university-campus-3d.webp",
+      };
+      const illustrationPath = imageByRoute[location.pathname.toLowerCase().replace(/\/$/, "")];
+      if (illustrationPath) {
         const illustration = document.createElement("link");
         illustration.rel = "preload";
         illustration.as = "image";
         illustration.type = "image/webp";
-        illustration.href = "/assets/Img/pte/pte-study-illustration.webp";
+        illustration.href = illustrationPath;
         illustration.setAttribute("fetchpriority", "high");
         document.head.append(illustration);
       }

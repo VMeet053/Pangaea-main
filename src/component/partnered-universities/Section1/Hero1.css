@@ -59,6 +59,7 @@
 .university-hero-image img {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 420px;
   object-fit: contain;
   filter: drop-shadow(0 18px 14px #10295238);
