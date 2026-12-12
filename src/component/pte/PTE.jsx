@@ -4,8 +4,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import "./PTE.css";
-import emailjs from "emailjs-com";
-import { EMAILJS_CONFIG } from "../../utils/emailConfig";
+import { requestJson } from "../../utils/api";
 import { useSiteContent } from "../../cms/SiteContent";
 
 const schema = yup.object({
@@ -46,12 +45,10 @@ export default function PTE() {
   async function onSubmit(data) {
     setFeedback(null);
     try {
-      await emailjs.send(
-        EMAILJS_CONFIG.SERVICE_ID,
-        EMAILJS_CONFIG.TEMPLATE_ID,
-        { ...data, form_type: "PTE Registration" },
-        EMAILJS_CONFIG.PUBLIC_KEY,
-      );
+      await requestJson("/api/pte-registration", {
+        method: "POST",
+        body: JSON.stringify(data),
+      });
       reset();
       setFeedback({ message: "Your registration has been sent." });
     } catch {
